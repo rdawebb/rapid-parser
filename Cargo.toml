@@ -17,6 +17,7 @@ display = ["dep:dom_query"]
 ndjson = ["dep:serde_json"]
 
 [dev-dependencies]
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 insta = { version = "1.49.0", features = ["json", "glob"] }
 serde_json = "1.0.157"
 
@@ -24,3 +25,8 @@ serde_json = "1.0.157"
 name = "ingest"
 harness = false
 required-features = ["ndjson"]
+
+[[bench]]
+name = "prepare"
+harness = false
+required-features = ["display"]
