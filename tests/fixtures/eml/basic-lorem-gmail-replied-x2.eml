@@ -1,15 +1,15 @@
 MIME-Version: 1.0
 Date: Tue, 31 Dec 2019 14:59:48 +0100
-References: <CAFRK1amk-JP6udKvSf9x8+V=bGRNPSXAU7uRUd3-ot-tLPs9hQ@mail.gmail.com>
-	<CAFRK1amwwxERxdhzDdq-4WtHVFcMCj3q3nJmSt37RYEjKcqpug@mail.gmail.com>
-In-Reply-To: <CAFRK1amwwxERxdhzDdq-4WtHVFcMCj3q3nJmSt37RYEjKcqpug@mail.gmail.com>
-Message-ID: <CAFRK1a=fxcLAFVDESaW7D_y8vaaGZJfdt04gPmUX3GMVZ_EX7g@mail.gmail.com>
+References: <HGFVK8twp-XO8sgBzVg3g6+B=eOEDAPAHG9vKEt0-nx-cSGb1vG@mail.gmail.com>
+	<HJHRN9qvahqVSpayyXuh-7KjBWOtJNg3h7hRnFq50HQVsPayyxu@mail.gmail.com>
+In-Reply-To: <HJHRN9qvahqVSpayyXuh-7KjBWOtJNg3h7hRnFq50HQVsPayyxu@mail.gmail.com>
+Message-ID: <MPQQN7b=bikQPSUNMEiX8R_c5tcwSJAqmp88nRbZB0KQPS_NM0i@mail.gmail.com>
 Subject: Re: [TEST] Sample Gmail email for tempo-email-parser
-From: Nicolas Gaborit <hello@soreine.dev>
-To: Nicolas Gaborit <hello@soreine.dev>
-Content-Type: multipart/alternative; boundary="00000000000092d55a059b005ff2"
+From: Michael Johnson <hello@example.org>
+To: Michael Johnson <hello@example.org>
+Content-Type: multipart/alternative; boundary="97957137236112b79a336f883fa4"
 
---00000000000092d55a059b005ff2
+--97957137236112b79a336f883fa4
 Content-Type: text/plain; charset="UTF-8"
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. *An hoc usque
@@ -35,7 +35,7 @@ Aufert enim sensus actionemque tollit omnem. Qua tu etiam inprudens utebare
 non numquam. Apud ceteros autem philosophos, qui quaesivit aliquid, tacet;
 Totum autem id externum est, et quod externum, id in casu est.
 
-On Tue, Dec 31, 2019 at 2:59 PM Nicolas Gaborit <hello@soreine.dev> wrote:
+On Tue, Dec 31, 2019 at 2:59 PM Michael Johnson <hello@example.org> wrote:
 
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit. *An hoc usque
 > quaque, aliter in vita?* Terram, mihi crede, ea lanx et maria deprimet.
@@ -60,7 +60,7 @@ On Tue, Dec 31, 2019 at 2:59 PM Nicolas Gaborit <hello@soreine.dev> wrote:
 > non numquam. Apud ceteros autem philosophos, qui quaesivit aliquid, tacet;
 > Totum autem id externum est, et quod externum, id in casu est.
 >
-> On Tue, Dec 31, 2019 at 12:08 AM Nicolas Gaborit <hello@soreine.dev>
+> On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson <hello@example.org>
 > wrote:
 >
 >> Lorem ipsum dolor sit amet, consectetur adipiscing elit. *An hoc usque
@@ -88,7 +88,7 @@ On Tue, Dec 31, 2019 at 2:59 PM Nicolas Gaborit <hello@soreine.dev> wrote:
 >>
 >
 
---00000000000092d55a059b005ff2
+--97957137236112b79a336f883fa4
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -118,8 +118,8 @@ maximam; Aufert enim sensus actionemque tollit omnem. Qua tu etiam=20
 inprudens utebare non numquam. Apud ceteros autem philosophos, qui=20
 quaesivit aliquid, tacet; Totum autem id externum est, et quod externum,
  id in casu est. </p></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">On Tue, Dec 31, 2019 at 2:59 PM Nicolas Gaborit &lt;<a=
- href=3D"mailto:hello@soreine.dev">hello@soreine.dev</a>&gt; wrote:<br></di=
+class=3D"gmail_attr">On Tue, Dec 31, 2019 at 2:59 PM Michael Johnson &lt;<a=
+ href=3D"mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br></di=
 v><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;borde=
 r-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div d=
 ir=3D"ltr"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. <b>A=
@@ -148,12 +148,12 @@ maximam; Aufert enim sensus actionemque tollit omnem. Qua tu etiam=20
 inprudens utebare non numquam. Apud ceteros autem philosophos, qui=20
 quaesivit aliquid, tacet; Totum autem id externum est, et quod externum,
  id in casu est. </p></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">On Tue, Dec 31, 2019 at 12:08 AM Nicolas Gaborit &lt;<=
-a href=3D"mailto:hello@soreine.dev" target=3D"_blank">hello@soreine.dev</a>=
+class=3D"gmail_attr">On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<=
+a href=3D"mailto:hello@example.org" target=3D"_blank">hello@example.org</a>=
 &gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px =
 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div=
- dir=3D"ltr"><div id=3D"gmail-m_7205534402535499725gmail-m_-915685895587977=
-6563gmail-outputholder"><p>Lorem ipsum dolor sit amet, consectetur adipisci=
+ dir=3D"ltr"><div id=3D"gmail-m_9529347187098757375gmail-m_-704759997262613=
+3226gmail-outputholder"><p>Lorem ipsum dolor sit amet, consectetur adipisci=
 ng elit. <b>An hoc usque quaque, aliter in vita?</b> Terram, mihi crede, ea=
  lanx et maria deprimet. Duo Reges: constructio interrete. <i>Id est enim, =
 de quo quaerimus.</i>
@@ -184,4 +184,4 @@ quaesivit aliquid, tacet; Totum autem id externum est, et quod externum,
 </blockquote></div></div>
 </blockquote></div></div>
 
---00000000000092d55a059b005ff2--
+--97957137236112b79a336f883fa4--

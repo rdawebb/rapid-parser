@@ -1,12 +1,12 @@
 MIME-Version: 1.0
 Date: Tue, 31 Dec 2019 00:08:12 +0100
-Message-ID: <CAFRK1amk-JP6udKvSf9x8+V=bGRNPSXAU7uRUd3-ot-tLPs9hQ@mail.gmail.com>
+Message-ID: <HGFVK8twp-XO8sgBzVg3g6+B=eOEDAPAHG9vKEt0-nx-cSGb1vG@mail.gmail.com>
 Subject: [TEST] Sample Gmail email for tempo-email-parser
-From: Nicolas Gaborit <hello@soreine.dev>
-To: Nicolas Gaborit <hello@soreine.dev>
-Content-Type: multipart/alternative; boundary="000000000000f777c2059af3ea8a"
+From: Michael Johnson <hello@example.org>
+To: Michael Johnson <hello@example.org>
+Content-Type: multipart/alternative; boundary="558843506862f349d9180da6ed0a"
 
---000000000000f777c2059af3ea8a
+--558843506862f349d9180da6ed0a
 Content-Type: text/plain; charset="UTF-8"
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. *An hoc usque
@@ -32,7 +32,7 @@ Aufert enim sensus actionemque tollit omnem. Qua tu etiam inprudens utebare
 non numquam. Apud ceteros autem philosophos, qui quaesivit aliquid, tacet;
 Totum autem id externum est, et quod externum, id in casu est.
 
---000000000000f777c2059af3ea8a
+--558843506862f349d9180da6ed0a
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -65,4 +65,4 @@ quaesivit aliquid, tacet; Totum autem id externum est, et quod externum,
 
 </div></div>
 
---000000000000f777c2059af3ea8a--
+--558843506862f349d9180da6ed0a--

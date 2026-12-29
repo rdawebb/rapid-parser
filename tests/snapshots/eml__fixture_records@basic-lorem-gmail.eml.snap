@@ -4,18 +4,18 @@ expression: record(&msg)
 input_file: tests/fixtures/eml/basic-lorem-gmail.eml
 ---
 {
-  "message_id": "CAFRK1amk-JP6udKvSf9x8+V=bGRNPSXAU7uRUd3-ot-tLPs9hQ@mail.gmail.com",
+  "message_id": "HGFVK8twp-XO8sgBzVg3g6+B=eOEDAPAHG9vKEt0-nx-cSGb1vG@mail.gmail.com",
   "subject": "[TEST] Sample Gmail email for tempo-email-parser",
   "from": [
     {
-      "name": "Nicolas Gaborit",
-      "address": "hello@soreine.dev"
+      "name": "Michael Johnson",
+      "address": "hello@example.org"
     }
   ],
   "to": [
     {
-      "name": "Nicolas Gaborit",
-      "address": "hello@soreine.dev"
+      "name": "Michael Johnson",
+      "address": "hello@example.org"
     }
   ],
   "cc": [],

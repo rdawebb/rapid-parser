@@ -1,76 +1,76 @@
 Delivered-To: xxxxxxx@xxxxx.xxx
-Received: by 2002:ad5:5350:0:0:0:0:0 with SMTP id v16csp179152imo;
+Received: by 2001:db8:5350:0:0:0:0:0 with SMTP id p09qvd261560jlu;
         Mon, 2 Dec 2019 08:29:33 -0800 (PST)
-X-Google-Smtp-Source: APXvYqxvRp9lFIXC1bo6teo2sWOT8MI4PBV3XQoET3c1O1GJjqP8Ceqp9yBwgiJq0YYSfmc9ZqbG
-X-Received: by 2002:a25:807:: with SMTP id 7mr173171ybi.229.1575304173633;
+X-Google-Smtp-Source: FTTdFxuuSz7qUKSO2zj0gnp0cRMM0FG5FTT3FXuUS3h6U0SOazJ0Gnpa6rMmufGp1TTDfxu0SzhQ
+X-Received: by 2001:db8:807:: with SMTP id 7tr271717nwf.785.2155660169011;
         Mon, 02 Dec 2019 08:29:33 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; t=1575304173; cv=none;
         d=google.com; s=arc-20160816;
-        b=QEiGvM/Q2luEM3ughdwH3Kn91PmCxV/wXXPzU4/gAt1Kz2a+5DgtTFntYVu4tKmJGK
-         5rrMe0PW6gdo2sLq2PBvojRmFxfaMMOtWLRaAWtub5GMWb7rrx4vw+UBjxXEmUkvYIAT
-         wGyqTx77emSFbYEWHrAogeoWb+yAg8RU0FzkmcOpn30rohMADN5RdjuufvBz8W8AMuM+
-         dk4Lx2AFpTkyTWFUbAwKr4dKFt4PEOjZLxUpKKDICE+sdCc/jN7eByaeSwmownWjwx8d
-         n4Bpb2r2PPYjMMtB7n6yIwe+PnM7BnG0jgRXw2cdOHqYBKbZC0qoeq1q4X9ZfHrDiD4n
-         3k5w==
+        b=APkBaP/H7iiOM5chwgyH0Pb15RsRjA/tAPKbA5/hBi8Om5c+0GyhSPbbDRs7jAdTAP
+         4zcHw4YH0pbb5rSr1ADtapKbAprhBIIoMZChWGyhs7BBDr4rja9ta+KBapRHbIioMZCH
+         sRjaDt63kbAPrHBIIoMzchwGy+sPb1DR4RjadtApk76prhBIIO4ZchwgyhSp7B5RSrJ+
+         bi8Om5CHwGyhSPBBdRsRj2dTAp0BAPrHBiIoMZCHWG+hsPb/dR4rJadtApkbapRhbi8o
+         b1Drs7j2DTApKBaP7h7iIom+ChW4YhS7bbDRs7jaDTaPKBaPR9biio4z6H0GyHsPbB5r
+         6p7h==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
         h=mime-version:list-unsubscribe-post:list-unsubscribe:list-id
          :feedback-id:message-id:date:to:reply-to:from:subject:dkim-signature
          :dkim-signature;
-        bh=9rd3jna6lkpe73Gi/xJc7hKEYMumsK12CS7X6jCBfbU=;
-        b=ZMUcLYsyPMPu+hZcQ2KSXvAIsY998mq4h2SKT5Z3YWEHh9dy2/Ng8zC41Kcsk7HAXJ
-         4ATYQn1DcyZsNnaY82IHplfi+A//5jG/1RYcjvXP557l+PnQOOjsOLHyuUhjYdRmn/9e
-         JKZfyIKzy24/IfX3mKLkhxYPt0Oo534vsDcRHobeA5TNSz5HZQKWwsY0t3/aTzn1QMyJ
-         q8HtTYWBgFm60XbGtA/z9icOH1wWx81p54qOKjZlzgqFWXndsjZmFgKZPyuv9u6VFJqU
-         GZX/mtLRTIPU3C/G9CaRd2MzVQWjTCXfkEWrJ7cdW6hS+Mns0Dp71YaraFV6GRxjiOXN
-         wH7g==
+        bh=6ol9zic4uibi85Jc/eBp9pAIOLfenY96QO9X9iCAuiB=;
+        b=KSHbVNseRGBr+cGzO4DMMoPIrL538wj7k8HBV5S4RGBRn0gz6/Dm0oP01Llja4JHKS
+         1CGZOw3MmoPiRllJ84JHkshb+N//9gB/1CGzowDM069i+LlJAWjhKSHbvNseRgBrn/8z
+         LJAwjHKsh39/SeR4bRNcgzOWd4Mo901llJaWJhksH3VNSe9GBRNCgzO4d4/oPir7LJaW
+         r4BrNCGZoWd40OpIrL/j8wjHK8hBv56e94bRNcGzowdMMOpirlLjAwJHKshb9n6ERGbR
+         PIR/ljAWJHKS9B/N6ErGb1NcGZOwDMMopIRlL3awJ7kS+Bvn6Er45RncgZO4DMmopIRL
+         vN6e==
 ARC-Authentication-Results: i=1; mx.google.com;
-       dkim=pass header.i=@gmail.mcsv.net header.s=k1 header.b=YpBMugW0;
-       dkim=pass header.i=@mailchimpapp.net header.s=k1 header.b=mTbDbt0n;
-       spf=pass (google.com: domain of bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net designates 198.2.143.105 as permitted sender) smtp.mailfrom=bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net
-Return-Path: <bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net>
-Received: from mail105.atl281.mcsv.net (mail105.atl281.mcsv.net. [198.2.143.105])
-        by mx.google.com with ESMTPS id i124si18798ywf.131.2019.12.02.08.29.32
+       dkim=pass header.i=@gmail.mcsv.net header.s=k1 header.b=AeNEcdV4;
+       dkim=pass header.i=@mailchimpapp.net header.s=k1 header.b=sMoHqf0o;
+       spf=pass (google.com: domain of bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net designates 198.51.100.105 as permitted sender) smtp.mailfrom=bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net
+Return-Path: <bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net>
+Received: from mail105.atl281.mcsv.net (mail105.atl281.mcsv.net. [198.51.100.105])
+        by mx.google.com with ESMTPS id n162oy93320hnw.761.8314.45.95.77.16.24
         for <xxxxxxx@xxxxx.xxx>
         (xxxxxxx=xxxxxx xxxxxx=xxxxx-xxx-xxxxxx-xxx-xxxxxx xxxx=xxx/xxx);
         Mon, 02 Dec 2019 08:29:33 -0800 (PST)
-Received-SPF: pass (google.com: domain of bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net designates 198.2.143.105 as permitted sender) client-ip=198.2.143.105;
+Received-SPF: pass (google.com: domain of bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net designates 198.51.100.105 as permitted sender) client-ip=198.51.100.105;
 Authentication-Results: mx.google.com;
-       dkim=pass header.i=@gmail.mcsv.net header.s=k1 header.b=YpBMugW0;
-       dkim=pass header.i=@mailchimpapp.net header.s=k1 header.b=mTbDbt0n;
-       spf=pass (google.com: domain of bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net designates 198.2.143.105 as permitted sender) smtp.mailfrom=bounce-mc.us15_72499250.1243415-f4ab906c35@mail105.atl281.mcsv.net
+       dkim=pass header.i=@gmail.mcsv.net header.s=k1 header.b=AeNEcdV4;
+       dkim=pass header.i=@mailchimpapp.net header.s=k1 header.b=sMoHqf0o;
+       spf=pass (google.com: domain of bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net designates 198.51.100.105 as permitted sender) smtp.mailfrom=bounce-mc.us15_96253535.4869915-d3bd153b53@mail105.atl281.mcsv.net
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.mcsv.net;
-	s=k1; t=1575304160; bh=9rd3jna6lkpe73Gi/xJc7hKEYMumsK12CS7X6jCBfbU=;
+	s=k1; t=1575304160; bh=6ol9zic4uibi85Jc/eBp9pAIOLfenY96QO9X9iCAuiB=;
 	h=Subject:From:Reply-To:To:Date:Message-ID:Feedback-ID:List-ID:
 	 List-Unsubscribe:Content-Type:MIME-Version;
-	b=YpBMugW0KWfLMxaY0hPLnd7s7H6In8W1z/Ods31SShOgliLa4TI0Q/CEhNr6FCpSt
-	 /m5OSVwnHffFGD/K/ZxkRJMGKQuDtVEBspraGtA9hZMnPFSKEY/wRa5Yk/OTsMGzMt
-	 stX4JqAJXSrEDB+8SxkgkPAkZJVPv+MF5Ol52Azc=
+	b=MjPPsfX4JUiEBlaR9kSOag0q8A6Bf0G0m/Pps53SJuIeblAr9KS4A/WQwAg1FKgMm
+	 /f3SJUieBlaRJK/O/GwqWAGBFKgMmJPPsfxsJuI8bLArJKSOAG/qWa6Bf/GMmJPpSf
+	 uiE3LaRJKSoAGW+8AgbfkGMmJPPSf+SJ4Ie31Arj=
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailchimpapp.net;
-	s=k1; t=1575304160; i=team=3D3Dmossy.earth@mailchimpapp.net;
-	bh=9rd3jna6lkpe73Gi/xJc7hKEYMumsK12CS7X6jCBfbU=;
+	s=k1; t=1575304160; i=team=3D3Dexample.com@mailchimpapp.net;
+	bh=6ol9zic4uibi85Jc/eBp9pAIOLfenY96QO9X9iCAuiB=;
 	h=Subject:From:Reply-To:To:Date:Message-ID:List-ID:List-Unsubscribe:
 	 Content-Type:MIME-Version;
-	b=mTbDbt0nio4jrZ6ihn5L7nbXPPenNOdW0TEk3auiNGM0bsMdqo9QYysUQTSU44bPE
-	 OXC2HL2tN6cSkdEqohHr/TGsNTzDc2qd74LPiQrEIX/DIPiSy/geYvrhCS/PnwHpvS
-	 4e/Ho2HoCwoJ/UWX+NDCJGY61BNVmw3hcsLTZaUQ=
+	b=eQvHic0pph5vhS7kxy8H1ovUWErsLFpL8QVh6cypPHL7hsHkxy8HNovUWERS97pLE
+	 ICY1PH5vH0hKxyWhnoVu/ERsLFpLe0vh66YPpHlVHS/KXYwHn/vuWersLF/LeqVhiC
+	 7l/Hs7KxYwhN/VUW+RSLFPL80VHIcy1phlVHShKX=
 Received: from localhost (localhost [127.0.0.1])
-	by mail105.atl281.mcsv.net (Mailchimp) with ESMTP id 47RVtm36b6zLfJG0q
+	by mail105.atl281.mcsv.net (Mailchimp) with ESMTP id 07LWnj55u7eXoKE2j
 	for <xxxxxxx@xxxxx.xxx>; Mon,  2 Dec 2019 16:29:20 +0000 (GMT)
 Subject: =?utf-8?q?We_are_here_on_location_in_the_Southern_Carpathians=C2=A0=F0=9F=8C=B2=F0=9F=90=97?=
-From: =?utf-8?Q?Mossy=20Earth?= <team@mossy.earth>
-Reply-To: =?utf-8?Q?Mossy=20Earth?= <team@mossy.earth>
+From: =?utf-8?Q?Green=20Acorn?= <team@example.com>
+Reply-To: =?utf-8?Q?Green=20Acorn?= <team@example.com>
 To: <xxxxxxx@xxxxx.xxx>
 Date: Mon,  2 Dec 2019 16:29:16 +0000
-Message-ID: <894208798927fdb5e3804aa9d.f4ab906c35.20191202162909.0c08b80684.24d1dc33@mail105.atl281.mcsv.net>
-X-Mailer: MailChimp Mailer - **CID0c08b80684f4ab906c35**
-X-Campaign: mailchimp894208798927fdb5e3804aa9d.0c08b80684
-X-campaignid: mailchimp894208798927fdb5e3804aa9d.0c08b80684
+Message-ID: <341403740989bcd1f3881af0e.d3bd153b53.20191202162909.6e75a05796.36e7cc20@mail105.atl281.mcsv.net>
+X-Mailer: MailChimp Mailer - **CID6e75a05796d3bd153b53**
+X-Campaign: mailchimp341403740989bcd1f3881af0e.6e75a05796
+X-campaignid: mailchimp341403740989bcd1f3881af0e.6e75a05796
 X-Report-Abuse: Please report abuse for this campaign here: https://mailchimp.com/contact/abuse/?u=xxxxxxxxxxxxxxxxxxxxxxxxx&id=xxxxxxxxxx&e=xxxxxxxxxx
-X-MC-User: 894208798927fdb5e3804aa9d
-Feedback-ID: 72499250:72499250.1243415:us15:mc
-List-ID: 894208798927fdb5e3804aa9dmc list <894208798927fdb5e3804aa9d.172115.list-id.mcsv.net>
+X-MC-User: 341403740989bcd1f3881af0e
+Feedback-ID: 96253535:96253535.4869915:us15:mc
+List-ID: 341403740989bcd1f3881af0emc list <341403740989bcd1f3881af0e.585056.list-id.mcsv.net>
 X-Accounttype: ff
-List-Unsubscribe: <https://earth.us15.list-manage.com/unsubscribe?u=xxxxxxxxxxxxxxxxxxxxxxxxx&id=xxxxxxxxxx&e=xxxxxxxxxx&c=xxxxxxxxxx%3E%2C <mailto:unsubscribe-mc.us15_894208798927fdb5e3804aa9d.0c08b80684-f4ab906c35@mailin.mcsv.net?subject=unsubscribe>
+List-Unsubscribe: <https://earth.us15.list-manage.com/unsubscribe?u=xxxxxxxxxxxxxxxxxxxxxxxxx&id=xxxxxxxxxx&e=xxxxxxxxxx&c=xxxxxxxxxx%3E%2C <mailto:unsubscribe-mc.us15_341403740989bcd1f3881af0e.6e75a05796-d3bd153b53@mailin.mcsv.net?subject=unsubscribe>
 List-Unsubscribe-Post: List-Unsubscribe=One-Click
 Content-Type: multipart/alternative; boundary="_----------=_MCPart_1897430268"
 MIME-Version: 1.0
@@ -101,8 +101,8 @@ t stretch across the country. They offer refuge for European wildlife in an=
 and lynxes all thrive here.
 
 To protect this landscape and the diversity of species that depend on it fr=
-om increasing human exploitation, Mossy Earth has partnered with the local =
-NGO Foundation Conservation Carpathia (FCC).
+om increasing human exploitation, Green Acorn has partnered with the local =
+NGO Foundation Conservation Woodlands (FCW).
 
 Habitat Restoration
 
@@ -148,18 +148,18 @@ The Vision
 There are many reasons to celebrate Romania's natural world. But, as the co=
 untry continues to develop, the old-growth forests that have provided a wil=
 dlife refuge for Europe=E2=80=99s sensitive species are increasingly under =
-threat. Through our work with FCC, we aim to restore degraded clear-cuts to=
+threat. Through our work with FCW, we aim to restore degraded clear-cuts to=
  healthy, functioning and biodiverse forests. With your support we can prot=
 ect Romania=E2=80=99s great wild spaces.
 
 Until Next time...
 Should you have any questions about our Healing Clear Cuts project in Roman=
-ia or Mossy Earth at large, please don't hesitate to contact. We'd love to =
+ia or Green Acorn at large, please don't hesitate to contact. We'd love to =
 hear from you!
 
-Hannah Kirkland
-hannah (https://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxx=
-xxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29 @mossy.earthhttps://earth.us15.=
+Sophie Matthews
+sophie (https://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxx=
+xxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29 @example.comhttps://earth.us15.=
 list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=
 =3Dxxxxxxxxxx%295)
 
@@ -167,42 +167,42 @@ list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 ** Facebohttps://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxx=
-xxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29c35)
+xxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29b53)
 ** Twihttps://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxx=
-xxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%2906c35)
+xxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%2953b53)
 ** Inshttps://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxx=
-xxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29b906c35)
+xxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29d153b53)
 **https://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxxxxxx=
-xxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%294ab906c35)
+xxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%293bd153b53)
 *https://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxxxxxxx=
-xx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29=3Df4ab906c35)
-Copyright =C2=A9 2018 Mossy Earth, All rights reserved.
+xx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29=3Dd3bd153b53)
+Copyright =C2=A9 2018 Green Acorn, All rights reserved.
 
 Our mailing address is:
-team@mossy.earth
+team@example.com
 
 Want to change how you receive these emails?
 You can ** update yourhttps://earth.us15.list-manage.com/profile?u=3Dxxxxxx=
-xxxxxxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29&e=3Df4ab906c35)
+xxxxxxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%29&e=3Dd3bd153b53)
 or ** unsubscribe https://earth.us15.list-manage.com/unsubscribe?u=3Dxxxxxx=
 xxxxxxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx&c=3Dxxxxxxxxxx%2935&c=3D=
-0c08b80684)
+6e75a05796)
 =2E
 
 
 This email was sent to xxxxxxx@xxxxx.xxx (mailto:xxxxxxx@xxxxx.xxx)
 whyhttps://earth.us15.list-manage.com/about?u=3Dxxxxxxxxxxxxxxxxxxxxxxxxx&i=
-d=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx&c=3Dxxxxxxxxxx%296c35&c=3D0c08b80684)     uns=
+d=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx&c=3Dxxxxxxxxxx%293b53&c=3D6e75a05796)     uns=
 ubscrhttps://earth.us15.list-manage.com/unsubscribe?u=3Dxxxxxxxxxxxxxxxxxxx=
-xxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx&c=3Dxxxxxxxxxx%29906c35&c=3D0c08b8068=
-4)     update subshttps://earth.us15.list-manage.com/profile?u=3Dxxxxxxxxxx=
-xxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%2911004f64&e=3Df4ab906c35)
-Mossy Earth . Boundary Oak Earnley Manor Close . Earnley, West Sussex PO20 =
-7JQ . United Kingdom
+xxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx&c=3Dxxxxxxxxxx%29153b53&c=3D6e75a0579=
+6)     update subshttps://earth.us15.list-manage.com/profile?u=3Dxxxxxxxxxx=
+xxxxxxxxxxxxxxx&id=3Dxxxxxxxxxx&e=3Dxxxxxxxxxx%2911004f64&e=3Dd3bd153b53)
+Green Acorn . Sample House Example Grange Road . Exampton, West Shire AB12 =
+3CD . United Kingdom
 
 Email Marketinhttp://www.mailchimp.com/monkey-rewards/?utm_source=3Dxxxxxxx=
 xxxxxxxxxxxx&utm_medium=3Dxxxxx&utm_campaign=3Dxxxxxxxxxxxxxx&aid=3Dxxxxxxx=
-xxxxxxxxxxxxxxxxxx&afl=3Dx98927fdb5e3804aa9d&afl=3D1
+xxxxxxxxxxxxxxxxxx&afl=3Dx40989bcd1f3881af0e&afl=3D1
 --_----------=_MCPart_1897430268
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
@@ -355,8 +355,8 @@ ernalClass span,.ExternalClass font{
 		}
 		#templateHeader{
 			background-color:#F7F7F7;
-			background-image:url("https://gallery.mailchimp.com/894208798927fdb5e380=
-4aa9d/images/9deee357-a659-404d-b9f8-c83bb0b6bc22.jpg");
+			background-image:url("https://gallery.mailchimp.com/341403740989bcd1f388=
+1af0e/images/6ebff467-f308-693b-b8e1-e35fb4b5ae59.jpg");
 			background-repeat:no-repeat;
 			background-position:center;
 			background-size:cover;
@@ -631,12 +631,12 @@ lapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-a=
 djust: 100%;-webkit-text-size-adjust: 100%;" width=3D"100%">
 <tr>
 <td align=3D"center" data-template-container=3D"" id=3D"templateHeader" sty=
-le=3D'background:#F7F7F7 url("https://gallery.mailchimp.com/894208798927fdb=
-5e3804aa9d/images/9deee357-a659-404d-b9f8-c83bb0b6bc22.jpg") no-repeat cent=
+le=3D'background:#F7F7F7 url("https://gallery.mailchimp.com/341403740989bcd=
+1f3881af0e/images/6ebff467-f308-693b-b8e1-e35fb4b5ae59.jpg") no-repeat cent=
 er/cover;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-t=
 ext-size-adjust: 100%;background-color: #F7F7F7;background-image: url(https=
-://gallery.mailchimp.com/894208798927fdb5e3804aa9d/images/9deee357-a659-404=
-d-b9f8-c83bb0b6bc22.jpg);background-repeat: no-repeat;background-position: =
+://gallery.mailchimp.com/341403740989bcd1f3881af0e/images/6ebff467-f308-693=
+b-b8e1-e35fb4b5ae59.jpg);background-repeat: no-repeat;background-position: =
 center;background-size: cover;border-top: 0;border-bottom: 0;padding-top: 3=
 7px;padding-bottom: 37px;' valign=3D"top">
 <!--[if (gte mso 9)|(IE)]>
@@ -675,8 +675,8 @@ llapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 10=
 exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign=
 =3D"top">
 <img align=3D"center" alt=3D"" class=3D"mcnImage" src=3D"https://gallery.ma=
-ilchimp.com/894208798927fdb5e3804aa9d/images/ff1cf83b-6132-4e65-96bc-1a1e90=
-4d821b.png" style=3D"max-width: 800px;padding-bottom: 0;display: inline !im=
+ilchimp.com/341403740989bcd1f3881af0e/images/ad9bd77d-4558-9e98-52ed-2c6e92=
+6d219b.png" style=3D"max-width: 800px;padding-bottom: 0;display: inline !im=
 portant;vertical-align: bottom;border: 0;height: auto;outline: none;text-de=
 coration: none;-ms-interpolation-mode: bicubic;" width=3D"564"/>
 </td>
@@ -862,7 +862,7 @@ xxxxxxxxxxxxxxxxxxxxxxx&amp;id=3Dxxxxxxxxxx&amp;e=3Dxxxxxxxxxx" style=3D"ms=
 o-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-ad=
 just: 100%;" target=3D"" title=3D"">
 <img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/video=
-_thumbnails_new/f88d5a37ff6b3bbc4aa859c389efd330.png" style=3D"max-width: 6=
+_thumbnails_new/c94c4f33bb3b0fff3dd529c101aec850.png" style=3D"max-width: 6=
 40px;border: 0;height: auto;outline: none;text-decoration: none;-ms-interpo=
 lation-mode: bicubic;vertical-align: bottom;" width=3D"564"/>
 </a>
@@ -978,8 +978,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionRightImageContent" style=3D"mso-lin=
 e-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
  100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/c76a04b1-91ca-43a4-87ea-a0ae1fe8566f.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/c31f86b3-33ff-14d8-27ac-f7bd6cf4231f.jpg" style=
 =3D"max-width: 798px;border: 0;height: auto;outline: none;text-decoration: =
 none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264"=
 />
@@ -1024,8 +1024,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionRightImageContent" style=3D"mso-lin=
 e-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
  100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/e4d4665d-dc6a-4693-a8d0-8a0d088f3f31.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/f9c0666a-ba2b-7798-a4d4-7c4d939b9b20.jpg" style=
 =3D"max-width: 680px;border: 0;height: auto;outline: none;text-decoration: =
 none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264"=
 />
@@ -1045,8 +1045,8 @@ olor: #757575;font-family: Helvetica;font-size: 16px;line-height: 150%;text=
 <br/>
 <span style=3D"font-size:15px"><span style=3D"color:#000000">To protect thi=
 s landscape and the diversity of species that depend on it from increasing =
-human exploitation, Mossy Earth has partnered with the local NGO Foundation=
- Conservation Carpathia (FCC).=C2=A0</span></span></div>
+human exploitation, Green Acorn has partnered with the local NGO Foundation=
+ Conservation Woodlands (FCW).=C2=A0</span></span></div>
 </td>
 </tr>
 </tbody></table>
@@ -1155,8 +1155,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionLeftImageContent" style=3D"mso-line=
 -height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: =
 100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/f9526f92-c64e-42e9-acfd-f91ffb455478.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/b9488b93-a56f-09d9-fddc-f40fcf311948.jpg" style=
 =3D"max-width: 1200px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1204,8 +1204,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionLeftImageContent" style=3D"mso-line=
 -height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: =
 100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/fda4ed96-bcc8-4d94-846e-d149866a5e85.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/bbe9fe64-bad3-7b91-526a-c353031c7b69.jpg" style=
 =3D"max-width: 800px;border: 0;height: auto;outline: none;text-decoration: =
 none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264"=
 />
@@ -1337,8 +1337,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionRightImageContent" style=3D"mso-lin=
 e-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
  100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/32e2942a-3dba-43ef-b8e4-dfabf9336c9b.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/62a8418a-0aac-60cd-a6a4-eeaba0116c6e.jpg" style=
 =3D"max-width: 1200px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1468,8 +1468,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionLeftImageContent" style=3D"mso-line=
 -height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: =
 100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/923fc829-bbb5-4873-9e4e-1ccd3e36bf09.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/184ff703-fcf0-3221-6c9b-5fde9f73fc45.jpg" style=
 =3D"max-width: 1079px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1515,8 +1515,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionLeftImageContent" style=3D"mso-line=
 -height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: =
 100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/5dabb77d-b2af-4c31-a54a-1400ba648219.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/3fbae09c-b9ea-5c35-e74d-8497fc333170.jpg" style=
 =3D"max-width: 1200px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1647,8 +1647,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionRightImageContent" style=3D"mso-lin=
 e-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust:=
  100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/b47e1004-ccc7-42d4-a9b1-0183a1562322.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/c79c7636-ddb1-09f4-b6c4-5143f0160794.jpg" style=
 =3D"max-width: 1200px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1668,7 +1668,7 @@ olor: #757575;font-family: Helvetica;font-size: 16px;line-height: 150%;text=
 yle=3D"color:#000000">There are many reasons to celebrate Romania's natural=
  world. But, as the country continues to develop, the old-growth forests th=
 at have provided a wildlife refuge for Europe=E2=80=99s sensitive species a=
-re increasingly under threat. Through our work with FCC, we aim to restore =
+re increasingly under threat. Through our work with FCW, we aim to restore =
 degraded clear-cuts to healthy, functioning and biodiverse forests. With yo=
 ur support we can protect Romania=E2=80=99s great wild spaces.</span></span=
 ></div>
@@ -1737,8 +1737,8 @@ webkit-text-size-adjust: 100%;" width=3D"264">
 <td align=3D"center" class=3D"mcnCaptionLeftImageContent" style=3D"mso-line=
 -height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: =
 100%;" valign=3D"top">
-<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/89420=
-8798927fdb5e3804aa9d/images/69c9518a-67c2-4b5c-b481-4634699c124e.jpg" style=
+<img alt=3D"" class=3D"mcnImage" src=3D"https://gallery.mailchimp.com/34140=
+3740989bcd1f3881af0e/images/14d9522f-53f4-5f8d-b616-4645812b143f.jpg" style=
 =3D"max-width: 1197px;border: 0;height: auto;outline: none;text-decoration:=
  none;-ms-interpolation-mode: bicubic;vertical-align: bottom;" width=3D"264=
 "/>
@@ -1760,24 +1760,24 @@ e...</span></span></span>
 <div style=3D"text-align: justify;"><br/>
 <font color=3D"#000000" face=3D"lato, helvetica neue, helvetica, arial, san=
 s-serif"><span style=3D"font-size:16px"><em>Should you have any questions a=
-bout our Healing Clear Cuts=C2=A0project in Romania=C2=A0or Mossy Earth at =
+bout our Healing Clear Cuts=C2=A0project in Romania=C2=A0or Green Acorn at =
 large, please don't hesitate to contact. We'd love to hear from you!</em></=
 span></font><br/>
 <em><font color=3D"#000000"><span style=3D"font-size:15px">=C2=A0</span></f=
 ont></em><br/>
-<span style=3D"font-size:15px"><span style=3D"color:#000000">Hannah Kirklan=
-d</span></span><br/>
+<span style=3D"font-size:15px"><span style=3D"color:#000000">Sophie Matthew=
+s</span></span><br/>
 <a href=3D"https://earth.us15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxx=
 xxxxxxxxxxxx&amp;id=3Dxxxxxxxxxx&amp;e=3Dxxxxxxxxxx" style=3D"mso-line-heig=
 ht-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;=
 color: #007C89;font-weight: normal;text-decoration: underline;" target=3D"_=
-blank"><span style=3D"color:#008000"><span style=3D"font-size:15px">hannah<=
+blank"><span style=3D"color:#008000"><span style=3D"font-size:15px">sophie<=
 /span></span></a><span style=3D"font-size:15px"><a href=3D"https://earth.us=
 15.list-manage.com/track/click?u=3Dxxxxxxxxxxxxxxxxxxxxxxxxx&amp;id=3Dxxxxx=
 xxxxx&amp;e=3Dxxxxxxxxxx" style=3D"font-size: 15px;mso-line-height-rule: ex=
 actly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #007=
 C89;font-weight: normal;text-decoration: underline;" target=3D"_blank"><spa=
-n style=3D"color:#008000">@mossy.earth</span></a></span></div>
+n style=3D"color:#008000">@example.com</span></a></span></div>
 </td>
 </tr>
 </tbody></table>
@@ -2061,11 +2061,11 @@ dding-bottom: 9px;padding-left: 18px;mso-line-height-rule: exactly;-ms-text=
 -size-adjust: 100%;-webkit-text-size-adjust: 100%;word-break: break-word;co=
 lor: #FFFFFF;font-family: Helvetica;font-size: 12px;line-height: 150%;text-=
 align: center;" valign=3D"top">
-<em>Copyright =C2=A9 2018 Mossy Earth, All rights reserved.</em><br/>
+<em>Copyright =C2=A9 2018 Green Acorn, All rights reserved.</em><br/>
 <br/>
 <br/>
 <strong>Our mailing address is:</strong><br/>
-team@mossy.earth<br/>
+team@example.com<br/>
 <br/>
 Want to change how you receive these emails?<br/>
 You can <a href=3D"https://earth.us15.list-manage.com/profile?u=3Dxxxxxxxxx=
@@ -2141,8 +2141,8 @@ nage.com/profile?u=3Dxxxxxxxxxxxxxxxxxxxxxxxxx&amp;id=3Dxxxxxxxxxx&amp;e=3D=
 xxxxxxxxxx" style=3D"color:#404040 !important;">update subscription prefere=
 nces</a>
 <br>
-                                        Mossy Earth =C2=B7 Boundary Oak Ear=
-nley Manor Close =C2=B7 Earnley, West Sussex PO20 7JQ =C2=B7 United Kingdom
+                                        Green Acorn =C2=B7 Sample House Exa=
+mple Grange Road =C2=B7 Exampton, West Shire AB12 3CD =C2=B7 United Kingdom
                                         <br>
 <br>
 <a href=3D"http://www.mailchimp.com/monkey-rewards/?utm_source=3Dxxxxxxxxxx=
@@ -2165,7 +2165,7 @@ gin-top:10px !important;}
                     }
                 </style>
 </br></br></br></br></br></br></center><img height=3D"1" src=3D"https://ear=
-th.us15.list-manage.com/track/open.php?u=3D894208798927fdb5e3804aa9d&amp;id=
-=3D0c08b80684&amp;e=3Df4ab906c35" width=3D"1"/></body>
+th.us15.list-manage.com/track/open.php?u=3D341403740989bcd1f3881af0e&amp;id=
+=3D6e75a05796&amp;e=3Dd3bd153b53" width=3D"1"/></body>
 </html>
 --_----------=_MCPart_1897430268--
