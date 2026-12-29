@@ -1,0 +1,8 @@
+---
+source: tests/display.rs
+expression: "prepare(&html, &Options::default()).html"
+input_file: tests/fixtures/html/broken-links.input.html
+---
+<html><head></head><body><a href="github.com">GitHub</a>
+<a href="sam@example.com">Some email</a>
+<a href="somestring">Invalid link</a></body></html>

@@ -1,0 +1,1386 @@
+---
+source: tests/display.rs
+expression: "prepare(&html, &Options::default()).html"
+input_file: tests/fixtures/html/receipt.html
+---
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><!-- Email Header --><head>
+		<meta http-equiv="Content-Type" content="html; charset=UTF-8">
+		<!-- Included header file, can be cloned and/or replaced. -->
+
+		<!--[if gte mso 15]>
+			<xml>
+				<o:OfficeDocumentSettings>
+					<o:AllowPNG />
+					<o:PixelsPerInch>96</o:PixelsPerInch>
+				</o:OfficeDocumentSettings>
+			</xml>
+		<![endif]-->
+		<meta charset="UTF-8">
+		<!--[if !mso]><!-->
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<!--<![endif]-->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title></title>
+		<style type="text/css">
+
+			@font-face {
+			font-family: 'Ember';
+			font-style: bold;
+			font-weight: 600;
+			src: local('Ember'), url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Bd._CB1515450239_.WOFF) format('woff');
+				}
+			@font-face {
+			font-family: 'Ember';
+			font-style: normal;
+			font-weight: 400;
+			src: local('Ember'), url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Rg._CB1515450239_.WOFF) format('woff');
+				}
+			@font-face {
+			font-family: 'Ember';
+			font-style: light;
+			font-weight: 200;
+			src: local('Ember'), url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Lt._CB1515450239_.WOFF) format('woff');
+				}
+			@font-face {
+			font-family: 'Ember';
+			font-style: medium;
+			font-weight: 500;
+			src: local('Ember'), url(https://m.media-amazon.com/images/G/01/outbound/AmazonEmber_Md._CB1515450239_.WOFF) format('woff');
+				}
+
+			.nbus-survey{color: #FFF;font-family:Ember, Arial, ember;font-size:13px;line-height:150%;text-align:center}
+			.nbus-survey:visited{color: #FFF;font-family:Ember, Arial, ember;font-size:13px;line-height:150%;text-align:center}
+			.nbus-survey:hover{color: #FFF;font-family:Ember, Arial, ember;font-size:13px;line-height:150%;text-align:center}
+			.nbus-survey:focus{color: #FFF;font-family:Ember, Arial, ember;font-size:13px;line-height:150%;text-align:center}
+			.nbus-survey:active{color: #FFF;font-family:Ember, Arial, ember;font-size:13px;line-height:150%;text-align:center}
+
+			one-column{border-spacing:0px;background-color:#FFFFFF;border:0px;padding:0px;width:100%;column-count:1;}
+			endrImageBlock{padding:0px;border-spacing:0px;min-width:100%;border-collapse:collapse;width:100%;border:0px;}
+			endrImageBlockInner{padding:0px;}
+			endrImageContentContainer{adding:0px;border-spacing:0px;min-width:100%;border-collapse:collapse;width:100%;border:0px;}
+			endrTextContentContainer{min-width:100%;width:100%;border-collapse:collapse;background-color:#FFFFFF;border:0px;padding:0px;border-spacing:0px;}
+			endrTextBlock{min-width:100%;border-collapse:collapse;background-color:#FFFFFF;width:100%padding:0px;border-spacing:0px;border:0px;}
+			preview-text{display:none;font-size:1px;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;font-family: Ember, Arial, ember;font-weight:400;
+			font-size:12px;}
+
+			p{
+			text-align:left;
+			margin-top:10px;
+			margin-bottom:10px;
+			margin-right:0;
+			margin-left:0;
+			padding-top:0;
+			padding-bottom:0;
+			padding-right:0;
+			padding-left:0;
+			line-height:185%;
+			font-family:Ember, Arial, ember;
+			font-weight:400;
+			font-size:12px;
+			}
+			small{
+			font-family:Ember, Arial, ember;
+
+			}
+			table{
+			border-collapse:collapse;
+			}
+			h1,h2,h3,h4,h5,h6{
+			display:block;
+			margin:0;
+			padding:0;
+			font-family:Ember, Arial, ember;
+			}
+			img,a img{
+			border:0;
+			height:auto;
+			outline:none;
+			text-decoration:none;
+			font-family:Ember, Arial, ember;
+			}
+			pre{
+			height:100%;
+			margin:0px;
+			padding:0px;
+			width:100%;
+			font-family:Ember, Arial, ember;min-width:100%;
+			font-weight:400;
+			font-size:12px;
+			white-space: pre-wrap;       /* Since CSS 2.1 */
+				white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+				white-space: -pre-wrap;      /* Opera 4-6 */
+				white-space: -o-pre-wrap;    /* Opera 7 */
+				word-wrap: break-word;       /* Internet Explorer 5.5+ */
+			}
+			body,#bodyTable,#bodyCell{
+			height:100%;
+			margin:0px;
+			padding:0px;
+			width:100%;
+			background-color:#e4e3e4;
+			color:#999999
+			font-family:Ember, Arial, ember;min-width:100%;
+			}
+			#outlook a{
+			padding:0;
+			}
+			img{
+			-ms-interpolation-mode:bicubic;
+			}
+			table{
+			mso-table-lspace:0pt;
+			mso-table-rspace:0pt;
+			}
+			.ReadMsgBody{
+			width:100%;
+			}
+			.ExternalClass{
+			width:100%;
+			}
+			p,a,li,td,blockquote{
+			mso-line-height-rule:exactly;
+			}
+			a[href^=tel],a[href^=sms]{
+			color:inherit;
+			cursor:default;
+			text-decoration:none;
+			}
+			p,a,li,td,body,table,blockquote{
+			-ms-text-size-adjust:100%;
+			-webkit-text-size-adjust:100%;
+			}
+			.ExternalClass,.ExternalClass p,.ExternalClass td,.ExternalClass div,.ExternalClass span,.ExternalClass font{
+			line-height:100%;
+			}
+			a[x-apple-data-detectors]{
+			color:inherit !important;
+			text-decoration:none !important;
+			font-size:inherit !important;
+			font-family:inherit !important;
+			font-weight:inherit !important;
+			line-height:inherit !important;
+			}
+			.templateContainer{
+			max-width:600px !important;
+			}
+			.endrImage{
+			vertical-align:bottom;
+			}
+			.endrTextContent{
+			word-break:break-word;
+			padding-top:15px;
+			padding-bottom:10px;
+			padding-right:18px;
+			padding-left:18px;
+			text-align:left;
+			}
+			.endrTextContent img{
+			height:auto !important;
+			}
+			.endrDividerBlock{
+			table-layout:fixed !important;
+			}
+			body { margin:0 !important; }
+			div[style*="margin: 16px 0"] { margin:0 !important; }
+
+			body,#bodyTable{
+			background-color:#e4e3e4;
+			color:#999999;
+			font-family:Ember, Arial, ember;
+			}
+
+			.templateBlocks{
+			background-color:#FFFFFF;
+			border-top-width:0;
+			border-bottom-width:0;
+			padding-top:0;
+			padding-bottom:0;
+			font-size:15px;
+			line-height:185%;
+			text-align:left;
+			background-color:#FFFFFF;
+			}
+
+			.templateQuoteBlocks{
+			background-color:#F04D44;
+			}
+
+			#bodyCell{
+			border-top:0;
+			}
+
+			h1{
+			color:#455c64;
+			font-family:Ember, Arial, ember;
+			font-size:30px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:120%;
+			letter-spacing:normal;
+			padding-top:2px;
+			padding-bottom:2px;
+			}
+
+			a{
+			color:#e74c3c;
+			font-weight:normal;
+			text-decoration:underline;
+			}
+
+			h2{
+			color:#848484;
+			font-family:Ember, Arial, ember;
+			font-size:15px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:145%;
+			letter-spacing:1px;
+			padding-top:5px;
+			padding-bottom:4px;
+			}
+
+			h3{
+			color:#455c64;
+			font-family:Ember, Arial, ember;
+			font-size:20px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:140%;
+			letter-spacing:normal;
+			text-align:left;
+			padding-top:2px;
+			padding-bottom:2px;
+			}
+
+			h4{
+			color:#666666;
+			font-family:Ember, Arial, ember;
+			font-size:16px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:125%;
+			letter-spacing:normal;
+			text-align:left;
+			padding-top:11px;
+			padding-bottom:4px;
+			}
+
+			h5{
+			color:#ffffff;
+			font-family:Ember, Arial, ember;
+			font-size:20px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:135%;
+			letter-spacing:normal;
+			text-align:left;
+			padding-top:11px;
+			padding-right:20px;
+			padding-bottom:8px;
+			padding-left:20px;
+			}
+
+			h6{
+			color:#ffffff;
+			font-family:Ember, Arial, ember;
+			font-size:26px;
+			font-style:normal;
+			font-weight:normal;
+			line-height:135%;
+			letter-spacing:normal;
+			text-align:right;
+			padding-top:11px;
+			padding-right:20px;
+			padding-bottom:8px;
+			padding-left:20px;
+			}
+
+			#templatePreheader{
+			border-top:0;
+			border-bottom:0;
+			padding-top:4px;
+			padding-bottom:12px;
+			}
+
+			#templatePreheader .endrTextContent,#templatePreheader .endrTextContent p{
+			color:#fbfbfb;
+			font-family:Ember, Arial, ember;
+			font-size:12px;
+			line-height:150%;
+			text-align:center;
+			}
+
+			#templatePreheader .endrTextContent a,#templatePreheader .endrTextContent p a{
+			color:#fbfbfb;
+			font-weight:normal;
+			text-decoration:underline;
+			}
+
+			#templateHeader{
+			background-color:#303942;
+			border-top:0px solid #e4e3e4;
+			border-bottom:0;
+			padding-top:0px;
+			padding-bottom:0px;
+			}
+
+			#templateHeader .endrTextContent,#templateHeader .endrTextContent p{
+			color:#ffffff;
+			font-family:Ember, Arial, ember;
+			font-size:13px;
+			line-height:100%;
+			text-align:right;
+			}
+
+			#templateHeader .endrTextContent,#templateHeader .endrTextContent h1{
+			color:#ffffff;
+			font-family:Ember, Arial, ember;
+			font-size:20px;
+			line-height:100%;
+			text-align:right;
+			}
+
+			#templateHeader .endrTextContent a,#templateHeader .endrTextContent p a{
+			color:#ffffff;
+			font-weight:normal;
+			text-decoration:none;
+			}
+
+			#templateSeparator{
+			padding-top:8px;
+			padding-bottom:8px;
+			}
+
+			.templateLowerBody{
+			background-color:#455C64;
+			border-bottom:0;
+			padding-top:1px;
+			padding-bottom:1px;
+			}
+
+			.templateLowerBody .endrTextContent,.templateLowerBody .endrTextContent p{
+			color:#ffffff;
+			font-family:Ember, Arial, ember;
+			font-size:13px;
+			line-height:150%;
+			text-align:left;
+			}
+
+			.templateLowerBody .endrTextContent a,.templateLowerBody .endrTextContent p a{
+			color:#ffffff;
+			font-weight:normal;
+			text-decoration:underline;
+			}
+
+			.templateLowerBody .endrTextContent h1 {
+			color:#ffffff;
+			font-weight:700;
+			font-size:18px;
+			}
+
+			.templateSocial{
+			background-color:#e4e3e4;
+			padding-top:13px;
+			padding-bottom:3px;
+			}
+
+			#templateFooter{
+			border-top:0;
+			border-bottom:0;
+			padding-top:5px;
+			padding-bottom:5px;
+			}
+
+			#templateFooter .endrTextContent,#templateFooter .endrTextContent p{
+			color:#fbfbfb;
+			font-family:Ember, Arial, ember;
+			font-size:12px;
+			line-height:150%;
+			text-align:center;
+			}
+
+			#templateFooter .endrTextContent a,#templateFooter .endrTextContent p a{
+			color:#fbfbfb;
+			font-weight:normal;
+			text-decoration:underline;
+			}
+
+			@media only screen and (min-width:768px){
+			.templateContainer{
+			width:600px !important;
+			}
+			}
+
+			@media only screen and (max-width: 480px){
+
+			.templateHeader{
+				display: none;
+			}
+
+			.bigimage .endrImageContent{
+			padding-top:0px !important;
+
+			}
+			.templateContainer{
+			width:100% !important;
+			max-width:600px;
+			}	@media only screen and (max-width: 480px){
+			body,table,td,p,a,li,blockquote{
+			-webkit-text-size-adjust:none !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			body{
+			width:100% !important;
+			min-width:100% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			#bodyCell{
+			padding-top:10px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.columnWrapper{
+			max-width:100% !important;
+			width:100% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImage{
+			width:100% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrCaptionTopContent,.endrCaptionBottomContent,.endrTextContentContainer,.endrBoxedTextContentContainer,.endrImageGroupContentContainer,.endrCaptionLeftTextContentContainer,.endrCaptionRightTextContentContainer,.endrCaptionLeftImageContentContainer,.endrCaptionRightImageContentContainer,.endrImageCardLeftTextContentContainer,.endrImageCardRightTextContentContainer{
+			max-width:100% !important;
+			width:100% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrBoxedTextContentContainer{
+			min-width:100% !important;
+			}
+			} @media only screen and (max-width: 480px){
+			.column{
+			width:100% !important;
+			max-width:100% !important;
+			}
+			} @media only screen and (max-width: 480px){
+			.endrImageGroupContent{
+			padding:9px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrCaptionLeftContentOuter .endrTextContent,.endrCaptionRightContentOuter .endrTextContent{
+			padding-top:9px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImageCardTopImageContent,.endrCaptionBlockInner .endrCaptionTopContent:last-child .endrTextContent{
+			padding-top:18px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImageCardBottomImageContent{
+			padding-bottom:9px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImageGroupBlockInner{
+			padding-top:0 !important;
+			padding-bottom:0 !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImageGroupBlockOuter{
+			padding-top:9px !important;
+			padding-bottom:9px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrTextContent,.endrBoxedTextContentColumn{
+			padding-right:18px !important;
+			padding-left:18px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.endrImageCardLeftImageContent,.endrImageCardRightImageContent{
+			padding-right:18px !important;
+			padding-bottom:0 !important;
+			padding-left:18px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+			.mcpreview-image-uploader{
+			display:none !important;
+			width:100% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			h1{
+			font-size:22px !important;
+			line-height:125% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			h2{
+			font-size:20px !important;
+			line-height:125% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			h3{
+			font-size:18px !important;
+			line-height:125% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			h4{
+			font-size:16px !important;
+			line-height:150% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			.endrBoxedTextContentContainer .endrTextContent,.endrBoxedTextContentContainer .endrTextContent p{
+			font-size:14px !important;
+			line-height:150% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			#templatePreheader{
+			display:block !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			#templatePreheader .endrTextContent,#templatePreheader .endrTextContent p{
+			font-size:12px !important;
+			line-height:150% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			#templateHeader .endrTextContent,#templateHeader .endrTextContent p{
+			font-size:16px !important;
+			line-height:100% !important;
+			text-align:center !important;
+			}
+
+			#templateHeader .endrTextContent, #templateHeader .endrTextContent h1{
+			font-size:20px !important;
+			line-height:100% !important;
+			padding-bottom:10px !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			#templateUpperBody .endrTextContent,#templateUpperBody .endrTextContent p{
+			font-size:16px !important;
+			line-height:150% !important;
+			}
+
+			}	@media only screen and (max-width: 480px){
+
+			#templateColumns .columnContainer .endrTextContent,#templateColumns .columnContainer .endrTextContent p{
+			font-size:16px !important;
+			line-height:150% !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			.templateLowerBody .endrTextContent,.templateLowerBody .endrTextContent p{
+			font-size:16px !important;
+			line-height:150% !important;
+			text-align:center !important;
+			}
+			}	@media only screen and (max-width: 480px){
+
+			#templateFooter .endrTextContent,#templateFooter .endrTextContent p{
+			font-size:12px !important;
+			line-height:150% !important;
+			}
+			}
+		</style>
+
+		<!--[if mso]>
+			<style type="text/css">
+				body,
+				table,
+				td {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h1 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h2 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h3 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h4 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h5 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h6 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				h7 {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+				p {
+					font-family: Arial, Helvetica, sans-serif !important;
+				}
+			</style>
+		<![endif]-->
+
+		<!--[if gt mso 15]>
+			<style type="text/css" media="all">
+				/* Outlook 2016 Height Fix */
+				table,
+				tr,
+				td {
+					border-collapse: collapse;
+				}
+				tr {
+					border-collapse: collapse;
+				}
+				body {
+					background-color: #ffffff;
+				}
+			</style>
+		<![endif]-->
+		<!-- Title - Optional content - The title tag shows in email notifications on mobile devices -->
+		<title> </title>
+		<style type="text/css">
+			p.solid {
+				border-style: solid;
+				border-width: 1px;
+				padding: 5px;
+			}
+
+			button-style {
+				background: #222222;
+				border: 15px solid #222222;
+				padding: 0 10px;
+				color: #ffffff;
+				font-family: Ember, Arial, sans-serif;
+				font-size: 13px;
+				line-height: 1.1;
+				text-align: center;
+				text-decoration: none;
+				display: block;
+				border-radius: 3px;
+				font-weight: bold;
+			}
+
+			tablebutton {
+				border-collapse: separate;
+				border-spacing: 10px;
+			}
+		</style>
+	</head>
+
+	<!-- Email Body -->
+	<body style="body">
+		<center class="wrapper" style="width:100%;table-layout:fixed;background-color:#e4e3e4;">
+			<div class="webkit" style="max-width:600px;margin:0 auto;">
+				<table id="bodyTable" style="border-collapse:collapse;height:100%;margin-top:0;margin-bottom:0;margin-right:0;margin-left:0;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;width:100%;background-color:#e4e3e4;color:#5a5a5a;font-family:Ember, Arial, sans-serif" cellspacing="0" cellpadding="0" border="0" align="center">
+					<tbody>
+						<tr>
+							<td id="bodyCell" style="height:100%;margin-top:0;margin-bottom:0;margin-right:0;margin-left:0;width:100%;padding-top:10px;padding-bottom:10px;border-top-width:0;" valign="top" align="center">
+								<!-- BEGIN TEMPLATE // -->
+								<!--[if (gte mso 9)|(IE)]>
+									<table align="center" border="0" cellspacing="0" cellpadding="0" width="600"
+												 style="width:600px;border-collapse:collapse;">
+											<tr>
+													<td align="center" valign="top" width="600" style="width:600px;">
+									<![endif]-->
+								<table class="templateContainer" style="width:100%;max-width:600px;border-collapse:collapse;" cellspacing="0" cellpadding="0" border="0">
+									<tbody>
+										<tr>
+											<td>
+												<!-- Previewtext - Optional content - This text will appear in the inbox preview, but not the email body. div class = "preview-text" -->
+												<div style="display:none;font-size:1px;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;font-family:Ember, Arial, sans-serif;"></div>
+
+												<!-- Included header file(graphics)  -->
+												<!-- BLOCK Logo Center -->
+												<table class="one-column" style="border-spacing:0;" width="100%" cellspacing="0" cellpadding="4" border="0">
+													<tbody>
+														<tr style="border-top-width:0;border-bottom-width:0;font-size:14px;line-height:185%;text-align:left;background-color:#fff;" valign="top">
+															<td class="templateLowerBody" style="background-color:#fff;" valign="top"></td>
+															<td align="left">
+																<div style="width:306px; display:inline-block;background-color:#fff" class="full">
+																	<table cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" align="left">
+																		<tbody>
+																			<tr>
+																				<td align="left">
+																					<a href="https://sellercentral-europe.amazon.com/nms/redirect/a4554fe4-4fbf-9997-7594-74cba66f4cf5?sk=EsPxqz24PfVYJIifIf2Wc63xV99kAv5xespXQzyip1VYJI8fiFOwciv-vTp2AVV920p5qZYi515YjiIfiFow6I&amp;n=1&amp;u=cVW0dXqkN5j7qd5yiUF4o88uU61dR4hmC9WkdXQknP5ZQDNYIU3aOAEUUGNDRKhmCV80dx20npJzQd5yIufaOAE4UGNdRkH6CvWkDxqkNPJzQdNyIUFaOaE4UgN9Rkh6CvW0DXQkNPJzQD5yIuF4OaEUU6NDRkHMCVWKDXQKNPJzQD5yiUFaoaEuUGNdRkHmCvw0dx2knPJ7q95yI03aOAEUugNdRKHMcVWkDXqkNPj7QD5yIUfaOAe4UgNdrKHmCv8kdXQkN5JzQDnyiufaO88uUgNdRK7MCV8KD7q0NPjZQdNYIUFaOAEUUGnDRKHMCvWKDxQkNp57qDNyIUfaOAe4UG1dRKhmCVw0DxQknPJzQd5yiUFaO8EuUGndrkhmC98" target="_blank"><img src="https://m.media-amazon.com/images/G/01/logo/a_com_logo_220x96v2._V516822156_.jpg" alt="Amazon" style="display:block; width:93px; height:auto;" width="93" height="auto" border="0"></a>
+																				</td>
+																			</tr>
+																		</tbody>
+																	</table>
+																</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+												<!-- ENDR Header  -->
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<table class="templateContainer" style="width:100%;max-width:600px;border-collapse:collapse;background-color:#ffffff;" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff">
+									<tbody>
+										<tr>
+											<td>
+												<!-- General Block of text - modify/replace with your content -->
+												<table class="one-column">
+													<tbody>
+														<tr class="templateBlocks" valign="top">
+															<td valign="top">
+																<table class="endrTextBlock">
+																	<tbody class="endrTextBlockOuter">
+																		<tr>
+																			<td class="endrTextBlockInner" valign="top">
+																				<table class="endrTextContentContainer" align="left">
+																					<tbody>
+																						<tr>
+																							<td class="endrTextContent" style="padding-top:0px;" valign="top" align="center">
+																								<p style="font-size:13px;color: black;text-align:left;margin-top:0px;margin-bottom:10px;margin-right:0;margin-left:0;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;line-height:185%;border-top: 1px solid"></p>
+																								<h4 style="color:black">
+																									<strong>
+																										Sie haben eine
+																										Nachricht vom
+																										Amazon-Verkäufer
+																										- musterladen<br>
+																									</strong>
+																								</h4>
+
+																								<table style="margin:0px;width:100%;border-spacing:0;border-top: 1px solid;border-bottom: 1px solid;" border="0">
+																									<tbody>
+																										<tr>
+																											<th style="padding:5px;text-align: left">
+																												<div style="font-weight:normal;color:black;margin:5%;font-size:13px;font-family:Ember, Arial, sans-serif;color:black;">
+																													<table cellspacing="0" cellpadding="0" border="0" align="center">
+																														<tbody>
+																															<tr>
+																																<td>
+																																	<table width="650">
+																																		<tbody>
+																																			<tr>
+																																				<td colspan="2">
+																																					<table id="table1" width="100%" height="145" cellspacing="0" cellpadding="0" border="0">
+																																						<tbody>
+																																							<tr>
+																																								<td width="50%" valign="top" nowrap="">
+																																									<font size="2" face="Arial"><b><img src="https://bilder.afterbuy.de/logos/e5b48d01c6e4217e3ea928795832526b.JPG"></b></font>
+																																								</td>
+																																								<td width="50%" valign="top" nowrap="" align="right">
+																																									<p>
+																																										<strong><a href="https://sellercentral-europe.amazon.com/nms/redirect/caa30770-38a1-20fb-fac6-c45ed1ccca2d?sk=g7XKpisSWgI7Xn3E_Q4J17CSA7myz48lg7XkpiSSwgInX1recQKjLbc0ALM0zSulgN5kPi_swginxNre4Qkj1B&amp;n=1&amp;u=rNR5hMrhG3Q2rBHgqwQdgJEkPqJs">Musterladen.de</a><br>
+																																											Stefan
+																																											Kurz<br>
+																																											Am
+																																											Musterweg
+																																											21<br>
+																																											D-12345
+																																											Musterdorf<br>
+																																											Telefon:01234/5678900</strong>
+																																									</p>
+																																									<p>
+																																										<strong>[E-Mail-Adresse
+																																											entfernt]<br>
+																																											Fax:
+																																											01234/5678902</strong>
+																																									</p>
+																																								</td>
+																																							</tr>
+																																						</tbody>
+																																					</table>
+																																					<table id="table2" width="100%" height="108" cellspacing="0" cellpadding="0" border="0">
+																																						<tbody>
+																																							<tr>
+																																								<td width="420" nowrap="">
+																																									<font size="1" face="Arial"><a href="https://sellercentral-europe.amazon.com/nms/redirect/caa30770-38a1-20fb-fac6-c45ed1ccca2d?sk=g7XKpisSWgI7Xn3E_Q4J17CSA7myz48lg7XkpiSSwgInX1recQKjLbc0ALM0zSulgN5kPi_swginxNre4Qkj1B&amp;n=1&amp;u=rNR5hMrhG3Q2rBHgqwQdgJEkPqJs">Musterladen.de</a>
+																																										Stefan
+																																										Kurz
+																																										Am
+																																										Musterweg
+																																										21
+																																										12345
+																																										Musterdorf</font><font size="3" face="Arial"><br>c/o
+																																										Muster<br>Peter
+																																										Johnson<br>Beispielstr.
+																																										7</font>
+																																									<p>
+																																										<font size="3" face="Arial"><b>D-54321
+																																												Berlin</b></font>
+																																									</p>
+																																								</td>
+																																								<td valign="top" nowrap="" align="right"></td>
+																																							</tr>
+																																						</tbody>
+																																					</table>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td valign="top">
+																																					<br><br><br>
+																																				</td>
+																																				<td valign="top" align="right"></td>
+																																			</tr>
+																																			<tr>
+																																				<td valign="top">
+																																					<p>
+																																						<font size="4" face="Arial">Rechnung
+																																							Nr.:
+																																							2019123456
+																																						</font>
+																																					</p>
+																																				</td>
+																																				<td valign="top" align="right">
+																																					<font size="4" face="Arial">16.12.2019</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td>
+																																					<font size="2" face="Arial"></font>
+																																					<p>
+																																						<font size="2" face="Arial"><strong><br>Sehr
+																																								geehrte
+																																								Damen
+																																								und
+																																								Herren,<br></strong></font><font size="2" face="Arial">gemäß
+																																							Ihrer
+																																							Bestellung
+																																							berechnen
+																																							wir
+																																							Ihnen
+																																							folgenden
+																																							Auftrag</font>
+																																					</p>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	<table width="650">
+																																		<tbody>
+																																			<tr>
+																																				<td align="left"></td>
+																																				<td align="right">
+																																					<font size="2" face="Arial"><b>Kunden-Nr.:
+																																							123456789/
+																																							[E-Mail-Adresse
+																																							entfernt]</b></font>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	<table width="650" cellpadding="0">
+																																		<tbody>
+																																			<tr>
+																																				<td colspan="7">
+																																					<hr size="1">
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td width="5%" align="right">
+																																					<p align="left">
+																																						<font size="1" face="Arial"><b>Pos</b></font>
+																																					</p>
+																																				</td>
+																																				<td width="10%" align="left">
+																																					<font size="1" face="Arial"><b>Art-Nr.</b></font>
+																																				</td>
+																																				<td width="48%" align="left">
+																																					<font size="1" face="Arial"><b>Bezeichnung</b></font>
+																																				</td>
+																																				<td width="5%" align="right">
+																																					<font size="1" face="Arial"><b>Anz</b></font>
+																																				</td>
+																																				<td width="19%" align="right">
+																																					<font size="1" face="Arial"><b>Mwst-Satz</b></font>
+																																				</td>
+																																				<td width="19%" align="right">
+																																					<font size="1" face="Arial"><b>Preis</b></font>
+																																				</td>
+																																				<td width="13%" align="right">
+																																					<font size="1" face="Arial"><b>Gesamt</b></font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="7">
+																																					<hr size="1">
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td valign="top" nowrap="" align="left">
+																																					<font face="Arial" color="#000000"><font size="1">1</font></font>
+																																				</td>
+																																				<td valign="top" nowrap="" align="left">
+																																					<font face="Arial" color="#000000"><font size="1">36100185397107</font></font>
+																																				</td>
+																																				<td valign="top" align="left">
+																																					<font face="Arial" color="#000000"><font size="1">Belcando
+																																							Finest
+																																							GF
+																																							Senior
+																																							[4
+																																							kg]
+																																							getreidefreies
+																																							Hundefutter
+																																							|
+																																							Trockenfutter
+																																							für
+																																							empfindliche
+																																							ältere
+																																							Hunde
+																																							|
+																																							Alleinfuttermittel
+																																							für
+																																							Hunde
+																																							ab
+																																							1
+																																							Jahr</font></font>
+																																				</td>
+																																				<td valign="top" nowrap="" align="right">
+																																					<b><font size="1" face="Arial" color="#000000">1</font></b>
+																																				</td>
+																																				<td valign="top" nowrap="" align="right">
+																																					<font face="Arial" color="#000000"><font size="1">(7
+																																							%)</font></font>
+																																				</td>
+																																				<td valign="top" nowrap="" align="right">
+																																					<font face="Arial" color="#000000"><font size="1">24,23
+																																							EUR</font></font>
+																																				</td>
+																																				<td valign="top" nowrap="" align="right">
+																																					<font face="Arial" color="#000000"><font size="1">24,23
+																																							EUR</font></font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="7">
+																																					<hr size="1">
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="6" align="right">
+																																					<font size="2" face="Arial">Gesamt</font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<font size="2" face="Arial" color="#000000">24,23
+																																						EUR</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="6" align="right">
+																																					<font size="2" face="Arial">Versandkosten</font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<font size="2" face="Arial" color="#000000">0,00
+																																						EUR</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="4">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0">
+																																				</td>
+																																				<td colspan="3">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0"><img src="https://static.afterbuy.de/afterbuy/images/line.gif" width="100%" height="1" border="0">
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="6" align="right">
+																																					<font size="2" face="Arial"><b>Gesamt-Brutto</b></font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<strong><font size="2" face="Arial" color="#000000">24,23
+																																							EUR</font></strong>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="4">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0">
+																																				</td>
+																																				<td colspan="3">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0"><img src="https://static.afterbuy.de/afterbuy/images/line.gif" width="100%" height="1" border="0">
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="6" align="right">
+																																					<font size="1" face="Arial">Gesamt
+																																						ohne
+																																						MwSt.</font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<font size="1" face="Arial" color="#000000">22,64
+																																						EUR</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="6" align="right">
+																																					<font size="1" face="Arial">MwSt.
+																																					</font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<font size="1" face="Arial" color="#000000">1,59
+																																						EUR</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="4">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0">
+																																				</td>
+																																				<td colspan="3">
+																																					<img src="https://static.afterbuy.de/afterbuy/leer.gif" width="1" height="1" border="0"><img src="https://static.afterbuy.de/afterbuy/images/line.gif" width="100%" height="1" border="0">
+																																				</td>
+																																			</tr>
+																																			<tr></tr>
+																																			<tr>
+																																				<td colspan="6" valign="top" align="right">
+																																					<font size="1" face="Arial">Mwst.
+																																						Betrag:</font>
+																																				</td>
+																																				<td nowrap="" align="right">
+																																					<font size="1" face="Arial" color="#000000"><table cellspacing="0" cellpadding="0" border="0">
+																																							<tbody>
+																																								<tr>
+																																									<td class="mwst" align="right">
+																																										7%
+																																									</td>
+																																									<td>
+																																										&nbsp;
+																																									</td>
+																																									<td class="mwst" nowrap="" align="right">
+																																										1,59&nbsp;EUR
+																																									</td>
+																																								</tr>
+																																							</tbody>
+																																						</table>
+																																					</font>
+																																				</td>
+																																			</tr>
+																																			<tr>
+																																				<td colspan="7" align="left">
+																																					<table cellspacing="0" cellpadding="2" border="0">
+																																						<tbody>
+																																							<tr>
+																																								<td width="50%" nowrap="">
+																																									<font size="2" face="Arial">Zahlungsmethode</font>
+																																								</td>
+																																								<td width="50%" nowrap="">
+																																									<font face="Arial"><font size="2"></font></font>
+																																								</td>
+																																							</tr>
+																																							<tr>
+																																								<td width="50%" nowrap="">
+																																									<font size="2" face="Arial">Versandart</font>
+																																								</td>
+																																								<td width="50%" nowrap="">
+																																									<font face="Arial"><font size="2">Amazon
+																																											Versand
+																																											Deutschland</font></font>
+																																								</td>
+																																							</tr>
+																																						</tbody>
+																																					</table>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																	<table width="650">
+																																		<tbody>
+																																			<tr>
+																																				<td>
+																																					<p>
+																																						<font face="Arial"><font size="2"><br><br><br>Diese
+																																								Rechnung
+																																								ist
+																																								Bestandteil
+																																								Ihres
+																																								Auftrags
+																																								vom
+																																								15.12.2019
+																																								19:01:52<br>
+
+																																								<br>
+																																								<br> </font></font><font size="2" face="Arial">Mit
+																																							freundlichen
+																																							Grüßen </font><br>
+																																						<font size="2" face="Arial">Stefan
+																																							Kurz<br> </font><font size="2" face="Arial"><a href="https://sellercentral-europe.amazon.com/nms/redirect/c8f43799-301d-4965-fedd-d8e5834748f4?sk=pa_HUGuBGD3rTm3oE995LSzapQDdkG9JPAJhU-UB6DXr9-PO4p9F-2ZapqDdK89jpAj_Ugub_DXRtMPo4P9F7S&amp;n=1&amp;u=iXM1vScvC0n9oq6ziXE4FSZvUUMhak3lIX0">www.musterladen.de</a>
+																																							mit
+																																							der
+																																							Eingabe
+																																							des
+																																							Gutscheines
+																																							1234
+																																							erhalten
+																																							Sie
+																																							dort
+																																							einen
+																																							Rabatt
+																																							von
+																																							5%<br> </font><font size="2" face="Arial"><font face="Arial">Ihre
+																																								Zahlung
+																																								ist
+																																								am
+																																								15.12.2019
+																																								20:33:33
+																																								bei
+																																								uns
+																																								eingegangen.
+																																								Vielen
+																																								Dank.<br>
+																																								<small><strong>Bankverbindung:</strong><br>Bank:
+																																									Beispiel
+																																									Bank,
+																																									BLZ:
+																																									12345678,
+																																									Kontonummer:
+																																									987654321<br>BIC/Swift:
+																																									ABCDDEFF123
+																																									IBAN:
+																																									DE12
+																																									3456
+																																									7890
+																																									1234
+																																									5678
+																																									90<br>UID:
+																																									DE
+																																									123456789Steuernummer:
+																																									12345/67890</small></font><br></font>
+																																					</p>
+																																				</td>
+																																			</tr>
+																																		</tbody>
+																																	</table>
+																																</td>
+																															</tr>
+																														</tbody>
+																													</table>
+																													<img src="https://sellercentral-europe.amazon.com/nms/img/82bb5580-c31b-98b4-9ea3-70c50b3f8a5b?sk=FFc_9KEli_87I4IsrrrmLj3ODaD4Y60QFFcwDkELiJAviUis77RmLJloDadCYugQFFCw9KelIJaVIuIs7RRMLJ&amp;n=1" alt="" width="1" height="1" border="0">
+																												</div>
+																											</th>
+																										</tr>
+																									</tbody>
+																								</table>
+
+																								<table style="border-collapse: separate;border-spacing:5px;width:100%;" cellspacing="2" cellpadding="1" border="0" align="center">
+																									<tbody>
+																										<tr>
+																											<th colspan="3" style="text-align:left">
+																												<font style="font-weight:normal;font-size:13px;font-family:Ember, Arial, sans-serif;color:black;">War
+																													diese
+																													Nachricht
+																													hilfreich?</font>
+																											</th>
+																										</tr>
+
+																										<tr>
+																											<td style="width:100px;height:30px;background-color:#EFF1F3;border-radius:3px;text-align:center;margin:5px">
+																												<a href="https://sellercentral-europe.amazon.com/nms/redirect/839415a9-d134-04ef-3df0-bf6eaba4e3d4?sk=a5GlnC1vQHxgAv79cW-b2XlCEF4pSbA8ALgln4R1qhXg4VpfCWUBKXLce1upS5Aq65G5_cRV8HXg-VPF0wubkx&amp;n=1&amp;u=rNL2eAzkM2i3ls2krIQ2w73dFLGkS5QvrNLceA9kmGI3LSe_rI8UW7lDFlGKSXqVRNl2EAZkMGi3LsEkRi82WlLdF9gkSXqvr53ceA" style="background:linear-gradient(#f7f8fa, #e7e9ec); border-radius: 3px; box-shadow:0 0 0 1px dimgray; color: #000000; font-family:Ember, Arial, sans-serif;font-size: 13px; text-align: center; text-decoration: none; display: block;">
+																													Ja
+																												</a>
+																											</td>
+
+																											<td></td>
+
+																											<td style="width:100px;height:30px;background-color:#EFF1F3;border-radius:3px;text-align:center;margin:5px">
+																												<a href="https://sellercentral-europe.amazon.com/nms/redirect/64a4aff6-73d7-870b-fb7f-8bd4b0ec6aac?sk=oFhk5RRGW1MjuKenUAEgiaLwiOM_24YO47h4nRrGWJMJUk2NUAEg-aLw0O83CoyOOFHKnrrGWjMjUKenU4EgIA&amp;n=1&amp;u=gCW0aMvfC7e4cm1nvVD3o03tPLItU5PigCWiaM5fcPE4CMl_vV5BO0jTPlITUNpIGCw0AMVfCPeqCmLnVv53OoJtP1itUN9iG4w0" style="background:linear-gradient(#f7f8fa, #e7e9ec); border-radius: 3px; box-shadow:0 0 0 1px dimgray; color: #000000; font-family:Ember, Arial, sans-serif;font-size: 13px; text-align: center; text-decoration: none; display: block;">
+																													Nein
+																												</a>
+																											</td>
+
+																											<td align="right">
+																												<a style="text-decoration:none;color:#004986" href="https://sellercentral-europe.amazon.com/nms/redirect/f0286c62-78a1-3741-1b8c-f6a9ccf4faae?sk=1t3aHwMDBNs6dSs01VXPErwM1nuyBlHm_tlaHwMDBNsyDsSUzVxper4m1NUYBl7mDt_AHwm3BNsYDssuZvX7er&amp;n=1&amp;u=bQZ2hAV7Ds4cPCzfKTAaHM20zsKwAyAwBQzgha9xDS4cPCZfKTaahmuwzsKwa8A2B2Z2HAV7DSY2PcZfKtaAHMU0ZSKWAYA2Bq72HAVxDsY2PcZfKTa8HMUWZ2kWAy4WBqZ2HAVXDSyCPC5FKtAAH4uwzSK0AYAWBQZ2HAVXD24CPczfkT48HmuwZSkwAya2BQZ2HAVxDsYcPcZfKTA8HMU0ZsK0AYA2BqZgHAV7DsY2PCZfKTAaH42WZS2WAYA2BqzGHAVxD2YCP6ZfKTAAHmUwZSK0AYAwBQZ2HAVxDSYCPCzFKTa8HMUwZs2wAY4WBQ">
+																													Verdächtige
+																													Aktivitäten
+																													melden
+																												</a>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+
+																								<br>
+
+																								<table class="one-column" style="border-spacing:0;border-top: 1px solid;" width="100%" cellspacing="0" cellpadding="4" border="0">
+																									<tbody>
+																										<tr style="border-top-width:0;border-bottom-width:0;font-size:14px;line-height:185%;text-align:left;" valign="top">
+																											<td class="templateLowerBody" style="background-color:#fff;" valign="top"></td>
+																											<td align="left">
+																												<div style="width:306px; display:inline-block;" class="full">
+																													<table cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" align="left">
+																														<tbody>
+																															<tr>
+																																<td align="left">
+																																	<a href="https://sellercentral-europe.amazon.com/nms/redirect/0291b8a8-0211-0d7b-5d3f-baf34cc50291?sk=D-wsKbJIVLLHMykDIWcuMyE3KtoKBH-l3JwSkBJI3llHmykdi4cum0ElkToKBHaLdjwsKbjiv3lHMykdIWC2My&amp;n=1&amp;u=dJP1nAwtJ0h7yy6wqKI6r51fZ04kF6TrDj5dNA4tJqH7YyYwQkI6RbH3ZmAkFY7rDJ5dn045JQHrYY6wqk0krB1fzm4" target="_blank"><img src="https://m.media-amazon.com/images/G/01/logo/a_com_logo_220x96v2._V516822156_.jpg" alt="Amazon" style="display:block; width:93px; height:auto;" width="93" height="auto" border="0"></a>
+																																</td>
+																															</tr>
+																														</tbody>
+																													</table>
+																												</div>
+																											</td>
+																											<td align="right">
+																												<div style="width:200px; display:inline-block;" class="full">
+																													<table cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" align="right">
+																														<tbody>
+																															<tr>
+																																<td width="10">
+																																	<img src="http://g-ecx.images-amazon.com/images/G/01/e-mail/img14/kc/sp.gif" style="display:block; border:0;" width="1" height="1">
+																																</td>
+																																<td>
+																																	<a href="https://sellercentral-europe.amazon.com/nms/redirect/506bf9c0-48ea-6bc0-8be0-3c6563fd5ee5?sk=Y-sIvlr-Pm5AxC0tl911uW_2JQUk5KnmYJSIvlRmPm5AXCKTlbzpuWSOjquKR-nmYj6IVlrmpmhaxckTLbz1Uw&amp;n=1&amp;u=hBK1lHN2Qh52t7jjZmLhCLVua9yqF69kH5KpLHncqh" target="_blank"><img src="https://m.media-amazon.com/images/G/01/email/logo/facebook_3x._V506710935_.jpg" alt="facebook" style="display:block; width:30px; height:30px;" width="30" height="30" border="0"></a>
+																																</td>
+
+																																<td width="10">
+																																	<img src="http://g-ecx.images-amazon.com/images/G/01/e-mail/img14/kc/sp.gif" style="display:block; border:0;" width="1" height="1">
+																																</td>
+																																<td>
+																																	<a href="https://sellercentral-europe.amazon.com/nms/redirect/41235d4b-512a-0ecd-06ea-cd8f78ba4123?sk=9RHVM1E8LcjJJjNLRkq3j7PsJi4siUE7brHvMP8UlCJJJJ_l1kqn37PSJiqsIU4DBrHvMpEUL2jjjJn7r6QNjN&amp;n=1&amp;u=hZO6sLR5Xx85v0b4wDFxNfVdsD1jmVI4h38" target="_blank"><img src="https://m.media-amazon.com/images/G/01/email/logo/twitter_3x._V506607860_.jpg" alt="twitter" style="display:block; width:30px; height:30px;" width="30" height="30" border="0"></a>
+																																</td>
+
+																																<td width="10">
+																																	<img src="http://g-ecx.images-amazon.com/images/G/01/e-mail/img14/kc/sp.gif" style="display:block; border:0;" width="1" height="1">
+																																</td>
+																																<td>
+																																	<a href="https://sellercentral-europe.amazon.com/nms/redirect/937d658f-0704-8b53-dad7-8b6e9a4f937d?sk=4bm9ajhshMJRrOVAs11R4NKHHp1aYG_CCb8nAJh-Hm9RRO3as1brUnkHHP1aYggcCBMnAjhs1Mjr1oVA2db3un&amp;n=1&amp;u=mPE9eWJ7Om09w8lyqEknxZDgEDS0EoMkmP6teWJ7o80p" target="_blank"><img src="https://m.media-amazon.com/images/G/01/email/logo/pintrest_3x._V506607644_.jpg" alt="pinterest" style="display:block; width:30px; height:30px;" width="30" height="30" border="0">
+																																	</a>
+																																</td>
+
+																																<td width="10">
+																																	<img src="http://g-ecx.images-amazon.com/images/G/01/e-mail/img14/kc/sp.gif" style="display:block; border:0;" width="1" height="1">
+																																</td>
+																																<td>
+																																	<a href="https://sellercentral-europe.amazon.com/nms/redirect/a5effa86-6c11-4bc6-af2f-fd6a21c8a5e7?sk=P2uI2CLTfZyhoTJOUC43tJOIsKcgQXv-PWUiwcLt-3yHoTj62cGH3JOISkcG6x3G-W-IwClT1Zyho7Jo-cGHtj&amp;n=1&amp;u=qAN7yKC5Fv07i9fgfO4xzUJsorZoKsEcqA3byKC5f70l" target="_blank"><img src="https://m.media-amazon.com/images/G/01/email/logo/instagram_3x._V506607644_.jpg" alt="instagram" style="display:block; width:30px; height:30px;" width="30" height="30" border="0"></a>
+																																</td>
+																															</tr>
+																														</tbody>
+																													</table>
+																												</div>
+																											</td>
+																										</tr>
+																									</tbody>
+																								</table>
+
+																								<div id="amznCommMgrFooter" alt="amznCommMgrFooter" style="text-align:center;background-color: white; border: 0px solid #a0a0a5; padding: 2px">
+																									<p style="text-align:center !important;margin-top:10px;margin-bottom:10px;margin-right:10px;margin-left:15px;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;color:#5a5a5a;font-family:Ember, Arial, sans-serif;font-size:13px;line-height:150%;">
+																										Copyright 2019
+																										Amazon Inc. oder
+																										Tochtergesellschaften.
+																										Alle Rechte
+																										vorbehalten.
+																										<br>Amazon
+																										Services Europe
+																										S.à r.l. <br>
+																										38 avenue John
+																										F. Kennedy
+																										<br>
+																										L-1855
+																										Luxembourg
+																										<br>
+																										Handelsregisternummer
+																										Luxemburg:
+																										B-93815<br>
+																										Gewerbelizenznummer:
+																										132595 <br>
+																										USt.-Identifikationsnummer
+																										Luxemburg: LU
+																										19647148<br><br>
+																									</p>
+
+																									<p style="text-align:center !important;margin-top:10px;margin-bottom:10px;margin-right:10px;margin-left:15px;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;color:#5a5a5a;font-family:Ember, Arial, sans-serif;font-size:13px;line-height:150%;">
+																										Wichtiger
+																										Hinweis: Wenn
+																										Sie dieser
+																										E-Mail
+																										antworten, wird
+																										Amazon.de Ihre
+																										E-Mail-Adresse
+																										mit einer von
+																										Amazon
+																										bereitgestellten
+																										Adresse
+																										ersetzen, um
+																										Ihre Identität
+																										zu schützen, und
+																										die Nachricht in
+																										Ihrem Namen
+																										weiterleiten. Um
+																										einen möglichen
+																										Betrug zu
+																										verhindern,
+																										setzt Amazon.de
+																										Filtertechniken
+																										ein.
+																										Nachrichten, die
+																										diesen Filter
+																										nicht passieren,
+																										werden nicht
+																										weitergeleitet.
+																										Amazon.de behält
+																										Kopien aller
+																										über diesen
+																										Service
+																										gesendeten und
+																										empfangenen
+																										E-Mails,
+																										einschließlich
+																										der Nachricht,
+																										die Sie hier
+																										eingeben.
+																										Amazon.de wird
+																										diese Kopien
+																										insbesondere zur
+																										Klärung von
+																										eingereichten
+																										A-bis-z-Garantie-Anträgen
+																										heranziehen.
+																										Indem Sie diesen
+																										Dienst nutzen,
+																										erklären Sie
+																										sich mit diesem
+																										Vorgehen
+																										einverstanden.
+																									</p>
+
+																									<p style="text-align:center !important;margin-top:10px;margin-bottom:10px;margin-right:10px;margin-left:15px;padding-top:0;padding-bottom:0;padding-right:0;padding-left:0;color:#5a5a5a;font-family:Ember, Arial, sans-serif;font-size:13px;line-height:150%;">
+																										Wir möchten,
+																										dass Sie stets
+																										mit Vertrauen
+																										einkaufen, wenn
+																										Sie Produkte auf
+																										Amazon.de
+																										erwerben. Hier
+																										finden Sie
+																										nähere
+																										Informationen
+																										über
+																										<a href="https://sellercentral-europe.amazon.com/nms/redirect/7cc2caae-4095-4dc7-6218-ed859fa07642?sk=_p6jPjBXUNFh0EUC8X4yxxNlBTKCo_P3ZpUJpJbXUNf9KEuCgxU8XXNl3t6Co-PpZpu7PJbx-nfHKe0-gXUYxx&amp;n=1&amp;u=sTG2iAtiQ6w2re3bkSC9g10nM55iU8ndS1gciATiQ6WqrE3bKSCbGNgnmNjiuS3dsT8cI29iQOWQRE35KSC9GnG">
+																											sichere
+																											Online-Einkäufe</a>
+																										und unsere
+																										<a href="https://sellercentral-europe.amazon.com/nms/redirect/2ad402a2-839a-3d45-a312-fb2affb4263e?sk=D89FTupMy-PIFdpohiq1o4N2KBBzc2TKdKX7tUp4Y3P0fdpoH8QtoqNiKbbz22t_DKxfTUp4YVp0Fdp4HiqtoQ&amp;n=1&amp;u=fWU2mOwgB9e8dj5tkUT8m21mJ41rB9atF8uwmOWgB9EwdJ5tKUTmMAbmjAfrbV4tfW8wM86gBDEWDJ51Kut8Mab">
+																											Garantie für
+																											den sicheren
+																											Einkauf.</a>
+																									</p>
+																								</div>
+																								<font color="white">[commMgrTok:E668544933P3I3W9UUTVS]</font>
+																							</td>
+																						</tr>
+																					</tbody>
+																				</table>
+																			</td>
+																		</tr>
+																	</tbody>
+																</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+
+												<!-- Footer -->
+
+												<!-- Footer -->
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</center>
+	
+
+</body></html>

@@ -1,0 +1,11 @@
+---
+source: tests/display.rs
+expression: "prepare(&html, &Options::default()).html"
+input_file: tests/fixtures/html/empty-divs.input.html
+---
+<html><head></head><body>
+		<div style="content: 'Something'"></div>
+		Hello. Empty divs should not become auto-closing div tags. It's not XML
+	
+
+</body></html>

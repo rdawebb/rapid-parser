@@ -15,6 +15,11 @@ use memchr::{memchr, memchr_iter, memmem};
 use memmap2::Mmap;
 use serde::Serialize;
 
+#[cfg(feature = "display")]
+mod display;
+#[cfg(feature = "display")]
+pub use display::{Options, Prepared, prepare};
+
 /// One message per Record
 #[derive(Debug, Serialize)]
 pub struct Record<'a> {

@@ -1,0 +1,14 @@
+---
+source: tests/display.rs
+expression: "prepare(&html, &Options::default()).html"
+input_file: tests/fixtures/html/tempo-signature.input.html
+---
+<html><head></head><body class=".tempo-signature-wrapper"><p>okokd sa d</p>
+<p>dsa</p>
+
+	
+	
+		<p>--<br>I use <a href="https://www.yourtempo.co">Tempo</a> to improve my focus</p>
+	
+
+</body></html>

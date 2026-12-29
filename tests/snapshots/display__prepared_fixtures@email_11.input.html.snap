@@ -1,0 +1,6 @@
+---
+source: tests/display.rs
+expression: "prepare(&html, &Options::default()).html"
+input_file: tests/fixtures/html/email_11.input.html
+---
+<html><head></head><body><div><div>Hello</div><blockquote>this is a quote</blockquote><div>On December 3, 2019 at 05:01, Peter Johnson wrote:</div></div></body></html>
