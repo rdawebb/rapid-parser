@@ -7,8 +7,8 @@ edition = "2024"
 mail-parser = { version = "1.0.0", features = ["full_encoding"] }
 memchr = "2.8.3"
 memmap2 = "0.9.12"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = { version = "1.0.154", optional = true }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", optional = true }
 
 [features]
 default = ["ndjson"]
@@ -17,8 +17,7 @@ ndjson = ["dep:serde_json"]
 
 [dev-dependencies]
 insta = { version = "1.49.0", features = ["json", "glob"] }
-mailparse = "0.18.0"
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 
 [[bench]]
 name = "ingest"

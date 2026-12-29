@@ -4,4 +4,4 @@ target/
 .venv/
 datasets/*
 !datasets/README.md
-benches/README.md
+benchmarks/
