@@ -895,8 +895,4 @@ input_file: tests/fixtures/html/dirty-head.input.html
                  </table>
                  <![endif]-->
 		</div>
-	</center>
-
-
-<div style="clear:both !important; height: 0 !important;"></div>
-</body></html>
+	</center></body></html>

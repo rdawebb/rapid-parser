@@ -68,8 +68,7 @@ fn include_style_goes_after_existing_styles() {
 }
 
 const GMAIL_QUOTE: &str = r#"<div class="gmail_quote"><div class="gmail_attr">On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br></div><blockquote class="gmail_quote"><p>Replied message</p></blockquote></div>"#;
-const GMAIL_SIGNATURE: &str =
-    r#"<br>-- <br><div class="gmail_signature"><div>Michael Johnson</div></div>"#;
+const GMAIL_SIGNATURE: &str = r#"<div class="gmail_signature"><div>Michael Johnson</div></div>"#;
 
 /// Prepares a body, and checks that `found_quote` agrees with the markup
 fn marked(body: &str) -> String {
@@ -160,7 +159,7 @@ fn marks_quote_headers_in_every_language() {
         assert_eq!(
             marked(&format!("Hello<br>{header}<blockquote>Quote</blockquote>")),
             format!(
-                r#"Hello<br><span data-quote="">{header}</span><blockquote data-quote="">Quote</blockquote>"#
+                r#"Hello<span data-quote="">{header}</span><blockquote data-quote="">Quote</blockquote>"#
             )
         );
     }
@@ -173,19 +172,19 @@ fn marks_a_quote_header_split_across_elements() {
         marked(
             r#"<p>Hello</p><div>Le lun. à 17:02, &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; a écrit&nbsp;:<br></div><blockquote>Quote</blockquote>"#
         ),
-        r#"<p>Hello</p><div><span data-quote="">Le lun. à 17:02, &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; a écrit&nbsp;:</span><br></div><blockquote data-quote="">Quote</blockquote>"#
+        r#"<p>Hello</p><div><span data-quote="">Le lun. à 17:02, &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; a écrit&nbsp;:</span></div><blockquote data-quote="">Quote</blockquote>"#
     );
     // Several parents, one of which also holds the quote
     assert_eq!(
         marked(
             "<div>Hello<br>On 1 May 2019,</div><div>Michael wrote:<blockquote>Quote</blockquote></div>"
         ),
-        r#"<div>Hello<br><span data-quote="">On 1 May 2019,</span></div><div data-quote="">Michael wrote:<blockquote>Quote</blockquote></div>"#
+        r#"<div>Hello<span data-quote="">On 1 May 2019,</span></div><div data-quote="">Michael wrote:<blockquote>Quote</blockquote></div>"#
     );
     // A name that looks like a start doesn't end the search
     assert_eq!(
         marked("Hello<br>On 1 May 2019,<br>Le Roux wrote:"),
-        r#"Hello<br><span data-quote="">On 1 May 2019,<br>Le Roux wrote:</span>"#
+        r#"Hello<span data-quote="">On 1 May 2019,<br>Le Roux wrote:</span>"#
     );
     // Table cells stay direct children of their row
     assert_eq!(
@@ -236,7 +235,7 @@ fn quote_headers_need_a_date_or_time() {
     ] {
         assert_eq!(
             marked(&format!("Hello<br>On {date}, Michael wrote:")),
-            format!(r#"Hello<br><span data-quote="">On {date}, Michael wrote:</span>"#)
+            format!(r#"Hello<span data-quote="">On {date}, Michael wrote:</span>"#)
         );
     }
 
@@ -255,4 +254,60 @@ fn quote_headers_are_short() {
         "They want a refund. ".repeat(10)
     );
     assert_eq!(marked(&body), body);
+}
+
+#[test]
+fn trims_the_end_of_the_message() {
+    for (body, trimmed) in [
+        ("", ""),
+        ("<div></div>", ""),
+        ("<div>Hello  &nbsp; </div>", "<div>Hello</div>"),
+        ("<div>Hello<br>  <hr> <br></div>", "<div>Hello</div>"),
+        (
+            "<div><div>Hello <hr> </div> <br></div>",
+            "<div><div>Hello</div></div>",
+        ),
+        (
+            "<div><div>Hello </div><br clear=all><br>-- <br></div>",
+            "<div><div>Hello</div></div>",
+        ),
+        (
+            "<div><div>Hello</div> <p><!-- Extra --> <br></p> </div>",
+            "<div><div>Hello</div></div>",
+        ),
+        (
+            r#"<div>Hello <img src="cid:a">  <br></div>"#,
+            r#"<div>Hello <img src="cid:a"></div>"#,
+        ),
+    ] {
+        assert_eq!(marked(body), trimmed, "{body}");
+    }
+}
+
+#[test]
+fn trims_nothing_before_the_end() {
+    for body in [
+        "<div>Hello</div>",
+        "<p>--<br>I use  <b>this</b> to focus</p>",
+        "<div>Hello <pre>Hi, this is code  </pre></div>",
+        r#"<div><img src="cid:a"><br><br>Cheers!<br>Michael</div>"#,
+    ] {
+        assert_eq!(marked(body), body);
+    }
+}
+
+#[test]
+fn trims_around_quotes_but_not_inside_them() {
+    let quote = "<blockquote>Quote <br></blockquote>";
+    let marked_quote = r#"<blockquote data-quote="">Quote <br></blockquote>"#;
+
+    assert_eq!(
+        marked(&format!(
+            "<div>Hello <br><br></div> <div>{quote}<br>-- <br>{GMAIL_SIGNATURE} </div><br>"
+        )),
+        format!(
+            "<div>Hello</div><div>{marked_quote}{}</div>",
+            quoted(GMAIL_SIGNATURE)
+        )
+    );
 }

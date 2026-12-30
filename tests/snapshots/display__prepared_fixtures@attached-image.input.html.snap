@@ -12,9 +12,4 @@ input_file: tests/fixtures/html/attached-image.input.html
 				Hello
 			</p>
 			<div>
-				<img alt="attached-image.jpg" apple-inline="yes" id="2A5BB448-03EF-58F8-C710-9DD3772520F9" src="cid:ii_f8fuymra8"><br><br>Cheers!<br>Benjamin
-			</div>
-		</div>
-	
-
-</body></html>
+				<img alt="attached-image.jpg" apple-inline="yes" id="2A5BB448-03EF-58F8-C710-9DD3772520F9" src="cid:ii_f8fuymra8"><br><br>Cheers!<br>Benjamin</div></div></body></html>

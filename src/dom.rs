@@ -31,6 +31,15 @@ pub fn walk_backwards<'a>(
     })
 }
 
+/// Whether an element only holds or separates text, so is nothing without children
+pub fn is_textish(node: &NodeRef) -> bool {
+    [
+        "body", "p", "div", "hr", "br", "span", "b", "a", "em", "i", "s", "strong",
+    ]
+    .iter()
+    .any(|name| node.has_name(name))
+}
+
 /// Whether text is blank or only the dashes that introduce a signature
 pub fn is_emptyish(text: &str) -> bool {
     text.trim().bytes().all(|b| b == b'-')

@@ -34,11 +34,7 @@ input_file: tests/fixtures/html/basic-lorem-gmail-replied-x2.html
 			maximam; Aufert enim sensus actionemque tollit omnem. Qua tu etiam
 			inprudens utebare non numquam. Apud ceteros autem philosophos, qui
 			quaesivit aliquid, tacet; Totum autem id externum est, et quod
-			externum, id in casu est.
-		</p>
-	</div>
-	<br>
-	<div class="gmail_quote" data-quote="">
+			externum, id in casu est.</p></div><div class="gmail_quote" data-quote="">
 		<div dir="ltr" class="gmail_attr">
 			On Tue, Dec 31, 2019 at 2:59 PM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br>
 		</div>
@@ -138,6 +134,4 @@ input_file: tests/fixtures/html/basic-lorem-gmail-replied-x2.html
 				</div>
 			</div>
 		</blockquote>
-	</div>
-</div>
-</body></html>
+	</div></div></body></html>

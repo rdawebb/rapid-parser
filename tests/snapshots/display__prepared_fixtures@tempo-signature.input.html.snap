@@ -8,7 +8,4 @@ input_file: tests/fixtures/html/tempo-signature.input.html
 
 	
 	
-		<p>--<br>I use <a href="https://www.yourtempo.co">Tempo</a> to improve my focus</p>
-	
-
-</body></html>
+		<p>--<br>I use <a href="https://www.yourtempo.co">Tempo</a> to improve my focus</p></body></html>

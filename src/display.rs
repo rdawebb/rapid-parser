@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 use dom_query::{Document, Matcher, NodeRef};
 use regex::Regex;
 
-use crate::dom::{is_emptyish, walk_backwards};
+use crate::dom::{is_emptyish, is_textish, walk_backwards};
 
 /// Replied-to messages and signatures
 const QUOTE_SELECTORS: &[&str] = &[
@@ -79,6 +79,9 @@ pub struct Prepared {
     pub html: String,
 
     /// Whether any quote or signature was marked with `data-quote`
+    ///
+    /// Show expanded quotes with `[data-quote] { display: block }`, as they may be
+    /// inline and the line break before them is trimmed
     pub found_quote: bool,
 }
 
@@ -99,6 +102,7 @@ pub fn prepare(html: &str, opts: &Options) -> Prepared {
     }
 
     let found_quote = mark_quotes(&doc);
+    trim_end(&doc);
 
     Prepared {
         html: doc.html().into(),
@@ -166,7 +170,7 @@ fn find_quote_header<'a>(
         {}
         header.push(node);
 
-        if !node.is_text() {
+        if !node.is_text() || node.text().trim().is_empty() {
             continue;
         }
         text = format!("{} {text}", node.text().trim());
@@ -204,6 +208,37 @@ fn mark_quote_header(doc: &Document, header: &[NodeRef]) {
     // Part of the header can share its parent with a quote
     doc.select("[data-quote] [data-quote]")
         .remove_attr("data-quote");
+}
+
+/// Removes blank space from the end of the visible message, which may be before
+/// or between marked quotes
+fn trim_end(doc: &Document) {
+    let Some(body) = doc.body() else {
+        return;
+    };
+    let is_marked = |node: &NodeRef| node.has_attr("data-quote");
+
+    for node in walk_backwards(body, |n| is_marked(n) || !is_textish(n)) {
+        if is_marked(&node) {
+            continue;
+        }
+        if node.is_text() {
+            let text = node.text();
+            if !is_emptyish(&text) {
+                node.set_text(text.trim_end());
+                return;
+            }
+        } else if !node.is_comment() {
+            if !is_textish(&node) {
+                return;
+            }
+            // Still holds a marked quote
+            if node.id == body.id || node.first_child().is_some() {
+                continue;
+            }
+        }
+        node.remove_from_parent();
+    }
 }
 
 /// Whether the node itself shows something, whatever its children hold

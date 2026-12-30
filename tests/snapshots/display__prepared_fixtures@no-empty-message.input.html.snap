@@ -18,7 +18,4 @@ input_file: tests/fixtures/html/no-empty-message.input.html
 					</p>
 				</div>
 			</div>
-		</blockquote>
-	</div>
-</div>
-</body></html>
+		</blockquote></div></div></body></html>

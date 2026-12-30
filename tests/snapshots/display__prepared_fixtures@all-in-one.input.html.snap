@@ -30,16 +30,7 @@ input_file: tests/fixtures/html/all-in-one.input.html
 					Reges: constructio interrete. <i>Id est enim, de quo quaerimus.</i> Parvi enim primo ortu sic
 					iacent, tamquam omnino sine animo sint. Quis est tam dissimile homini. Claudii libidini, qui tum
 					erat summo ne imperio, dederetur.
-					<a href="http://loripsum.net/" target="_blank">Beatus sibi videtur esse moriens.</a>
-				</p>
-
-				<p>
-					<!-- Some extra spaces -->
-					<br>
-				</p>
-			</div>
-			<br>
-			<div class="gmail_quote" data-quote="">
+					<a href="http://loripsum.net/" target="_blank">Beatus sibi videtur esse moriens.</a></p></div><div class="gmail_quote" data-quote="">
 				<div dir="ltr" class="gmail_attr">
 					On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br>
 				</div>
@@ -52,16 +43,9 @@ input_file: tests/fixtures/html/all-in-one.input.html
 						</div>
 					</div>
 				</blockquote>
-			</div>
-			<br clear="all">
-			<br>-- <br>
-			<div dir="ltr" class="gmail_signature" data-quote="">
+			</div><div dir="ltr" class="gmail_signature" data-quote="">
 				<div dir="ltr">
 					<div>Michael Johnson (Example)</div>
 					<div>Web Developper<br></div>
 				</div>
-			</div>
-		</div>
-	
-
-</body></html>
+			</div></div></body></html>

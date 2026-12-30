@@ -1380,7 +1380,4 @@ input_file: tests/fixtures/html/receipt.html
 					</tbody>
 				</table>
 			</div>
-		</center>
-	
-
-</body></html>
+		</center></body></html>
