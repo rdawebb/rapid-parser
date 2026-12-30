@@ -66,3 +66,74 @@ fn include_style_goes_after_existing_styles() {
         "<html><head><style>p { color: red; }</style><style>.a > .b { color: black; }</style></head><body><div>Hello</div></body></html>"
     );
 }
+
+const GMAIL_QUOTE: &str = r#"<div class="gmail_quote"><div class="gmail_attr">On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br></div><blockquote class="gmail_quote"><p>Replied message</p></blockquote></div>"#;
+const GMAIL_SIGNATURE: &str =
+    r#"<br>-- <br><div class="gmail_signature"><div>Michael Johnson</div></div>"#;
+
+/// Prepares a body, and checks that `found_quote` agrees with the markup
+fn marked(body: &str) -> String {
+    let prepared = prepare(body, &Options::default());
+    assert_eq!(prepared.found_quote, prepared.html.contains("data-quote"));
+
+    prepared
+        .html
+        .strip_prefix("<html><head></head><body>")
+        .and_then(|html| html.strip_suffix("</body></html>"))
+        .unwrap()
+        .to_owned()
+}
+
+/// `html` with `data-quote` on its outermost element, as `marked` returns it
+fn quoted(html: &str) -> String {
+    html.replacen(r#"">"#, r#"" data-quote="">"#, 1)
+}
+
+#[test]
+fn marks_quotes_and_signatures() {
+    let quote = GMAIL_QUOTE;
+    let signature = GMAIL_SIGNATURE;
+
+    assert_eq!(marked("<p>Hello</p>"), "<p>Hello</p>");
+    assert_eq!(
+        marked(&format!("<div><p>Hello</p>{quote}</div>")),
+        format!("<div><p>Hello</p>{}</div>", quoted(quote))
+    );
+    assert_eq!(
+        marked(&format!("<div><p>Hello</p>{quote}{signature}</div>")),
+        format!(
+            "<div><p>Hello</p>{}{}</div>",
+            quoted(quote),
+            quoted(signature)
+        )
+    );
+}
+
+#[test]
+fn keeps_inline_quotes() {
+    let inline = "<blockquote>Here is an inline quote</blockquote>";
+
+    for reply in ["<p>Hope you liked it</p>", r#"<img src="cid:a">"#] {
+        assert_eq!(
+            marked(&format!("<div>{inline}{reply}{GMAIL_QUOTE}</div>")),
+            format!("<div>{inline}{reply}{}</div>", quoted(GMAIL_QUOTE))
+        );
+    }
+}
+
+#[test]
+fn marks_nothing_when_nothing_would_stay_visible() {
+    for before in ["", "<style>p { color: red; }</style>", "<p> &nbsp;</p>"] {
+        let html = prepare(
+            &format!("<div>{before}{GMAIL_QUOTE}</div>"),
+            &Options::default(),
+        );
+        assert!(!html.found_quote, "{before}");
+        assert!(!html.html.contains("data-quote"), "{before}");
+    }
+}
+
+#[test]
+fn drops_the_senders_own_quote_marks() {
+    assert_eq!(marked("<p data-quote>Pay up</p>"), "<p>Pay up</p>");
+}

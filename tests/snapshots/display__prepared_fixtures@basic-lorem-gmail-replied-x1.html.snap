@@ -38,7 +38,7 @@ input_file: tests/fixtures/html/basic-lorem-gmail-replied-x1.html
 		</p>
 	</div>
 	<br>
-	<div class="gmail_quote">
+	<div class="gmail_quote" data-quote="">
 		<div dir="ltr" class="gmail_attr">
 			On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br>
 		</div>

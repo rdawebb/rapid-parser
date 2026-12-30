@@ -8,7 +8,7 @@ input_file: tests/fixtures/html/trimmed-reply-bug.input.html
 <p>Kind Regards</p>
 <p>Fernando </p>
 <p>--<br>I use <a href="https://www.yourtempo.co">Tempo</a> to improve my focus</p>
-<br><br><blockquote class="gmail_quote" style="margin:0">
+<br><br><blockquote class="gmail_quote" style="margin:0" data-quote="">
 On Tue, Apr 13 2021 at 10:37 AM (GMT+2), karen.nielsen@example.com wrote:
 <br><br>
 <meta content="text/html; charset=us-ascii"><div xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns="http://www.w3.org/TR/REC-html40">

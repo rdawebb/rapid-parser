@@ -18,6 +18,8 @@ use serde::Serialize;
 #[cfg(feature = "display")]
 mod display;
 #[cfg(feature = "display")]
+mod dom;
+#[cfg(feature = "display")]
 pub use display::{Options, Prepared, prepare};
 
 /// One message per Record
