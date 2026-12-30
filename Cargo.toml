@@ -8,12 +8,13 @@ dom_query = { version = "0.30.1", default-features = false, optional = true }
 mail-parser = { version = "1.0.0", features = ["full_encoding"] }
 memchr = "2.8.3"
 memmap2 = "0.9.12"
+regex = { version = "1.13.1", optional = true }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.157", optional = true }
 
 [features]
 default = ["ndjson"]
-display = ["dep:dom_query"]
+display = ["dep:dom_query", "dep:regex"]
 ndjson = ["dep:serde_json"]
 
 [dev-dependencies]

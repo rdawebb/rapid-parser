@@ -1,6 +1,9 @@
 //! Prepares email HTML for display
 
+use std::sync::LazyLock;
+
 use dom_query::{Document, Matcher, NodeRef};
+use regex::Regex;
 
 use crate::dom::{is_emptyish, walk_backwards};
 
@@ -11,6 +14,55 @@ const QUOTE_SELECTORS: &[&str] = &[
     ".gmail_signature",
     "signature",
 ];
+
+/// Start of a line such as "On Friday, Michael Johnson <hello@example.org> wrote:"
+static HEADER_START: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?xi) ^\s* (
+            On            # English
+            | Le          # French
+            | W\ dniu     # Polish
+            | Op          # Dutch
+            | Am          # German
+            | På          # Norwegian
+            | Den         # Swedish, Danish
+            | Em          # Portuguese
+            | El          # Spanish
+        ) \s",
+    )
+    .expect("regex is valid")
+});
+
+static HEADER_END: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?xi) \s (
+            wrote | sent                        # English
+            | a\ écrit                          # French
+            | napisał                           # Polish
+            | schreef | verzond | geschreven    # Dutch
+            | schrieb                           # German
+            | skrev                             # Norwegian, Swedish
+            | escreveu                          # Portuguese
+            | escribió                          # Spanish
+        ) \s?:?\s*$",
+    )
+    .expect("regex is valid")
+});
+
+/// Real headers always have one of these
+static HEADER_DATE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?x)
+            \b\d{4}\b                              # Year
+            | \b\d{1,2}[:h]\d{2}\b                 # Time
+            | \b\d{1,2}[/.-]\d{1,2}[/.-]\d{2}\b    # Day and month in either order, short year",
+    )
+    .expect("regex is valid")
+});
+
+/// The longest header in the httpd-dev archive has fewer than this; increase if
+/// real headers are ever missed
+const MAX_HEADER_CHARS: usize = 200;
 
 #[derive(Debug, Default, Clone)]
 pub struct Options {
@@ -54,8 +106,9 @@ pub fn prepare(html: &str, opts: &Options) -> Prepared {
     }
 }
 
-/// Adds `data-quote` to the outermost quotes that end the message; a quote with
-/// content after it is an inline quote, and stays unmarked
+/// Adds `data-quote` to the outermost quotes that end the message, and to the
+/// "On … wrote:" line before them; a quote with content after it is an inline
+/// quote, and stays unmarked
 fn mark_quotes(doc: &Document) -> bool {
     // Otherwise a sender could have any part of the message collapsed
     doc.select("[data-quote]").remove_attr("data-quote");
@@ -65,22 +118,97 @@ fn mark_quotes(doc: &Document) -> bool {
     };
     let matcher = Matcher::new(&QUOTE_SELECTORS.join(", ")).expect("selectors are valid");
     let is_quote = |node: &NodeRef| node.is_match(&matcher);
+    let mut nodes = walk_backwards(body, |n| is_quote(n) || is_invisible(n));
     let mut quotes = Vec::new();
 
-    for node in walk_backwards(body, |n| is_quote(n) || is_invisible(n)) {
-        if is_quote(&node) {
-            quotes.push(node);
-        } else if node.has_name("img") || node.is_text() && !is_emptyish(&node.text()) {
-            // Everything before this is the visible message
-            for quote in &quotes {
-                quote.set_attr("data-quote", "");
+    let last_content = loop {
+        match nodes.next() {
+            Some(node) if is_quote(&node) => quotes.push(node),
+            Some(node) if is_content(&node) => break node,
+            Some(_) => {}
+            // Marking would leave nothing visible
+            None => return false,
+        }
+    };
+
+    let header = find_quote_header(last_content, nodes.by_ref().take_while(|n| !is_quote(n)));
+    if header.is_some() && !nodes.any(|n| is_quote(&n) || is_content(&n)) {
+        return false;
+    }
+
+    for quote in &quotes {
+        quote.set_attr("data-quote", "");
+    }
+    if let Some(header) = &header {
+        mark_quote_header(doc, header);
+    }
+    header.is_some() || !quotes.is_empty()
+}
+
+/// Returns the nodes of an "On … wrote:" line in document order, if `last` ends
+/// one; `before` are the nodes before `last`, nearest first; the line must be
+/// short and have a date, so ordinary sentences aren't collapsed
+fn find_quote_header<'a>(
+    last: NodeRef<'a>,
+    before: impl Iterator<Item = NodeRef<'a>>,
+) -> Option<Vec<NodeRef<'a>>> {
+    if !last.is_text() || !HEADER_END.is_match(&last.text()) {
+        return None;
+    }
+    let mut header: Vec<NodeRef> = Vec::new();
+    let mut text = String::new();
+
+    for node in std::iter::once(last).chain(before) {
+        // A parent covers its children
+        while header
+            .pop_if(|n| n.parent().is_some_and(|p| p.id == node.id))
+            .is_some()
+        {}
+        header.push(node);
+
+        if !node.is_text() {
+            continue;
+        }
+        text = format!("{} {text}", node.text().trim());
+        if text.trim().chars().count() > MAX_HEADER_CHARS {
+            return None;
+        }
+        if HEADER_START.is_match(&text) && HEADER_DATE.is_match(&text) {
+            header.reverse();
+            return Some(header);
+        }
+    }
+    None
+}
+
+fn mark_quote_header(doc: &Document, header: &[NodeRef]) {
+    let adjacent = |a: &NodeRef, b: &NodeRef| a.next_sibling().is_some_and(|n| n.id == b.id);
+
+    for run in header.chunk_by(adjacent) {
+        // Text can't hold the attribute; without text these can be table cells,
+        // which can't go in a span
+        if run.iter().any(is_content) {
+            let span = doc.tree.new_element("span");
+            span.set_attr("data-quote", "");
+            run[0].insert_before(&span);
+            for node in run {
+                span.append_child(node);
             }
-            return !quotes.is_empty();
+        } else {
+            for node in run {
+                node.set_attr("data-quote", "");
+            }
         }
     }
 
-    // Marking would leave nothing visible
-    false
+    // Part of the header can share its parent with a quote
+    doc.select("[data-quote] [data-quote]")
+        .remove_attr("data-quote");
+}
+
+/// Whether the node itself shows something, whatever its children hold
+fn is_content(node: &NodeRef) -> bool {
+    node.has_name("img") || node.is_text() && !is_emptyish(&node.text())
 }
 
 fn is_invisible(node: &NodeRef) -> bool {

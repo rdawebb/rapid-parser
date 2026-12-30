@@ -649,6 +649,7 @@ dependencies = [
  "mail-parser",
  "memchr",
  "memmap2",
+ "regex",
  "serde",
  "serde_json",
 ]

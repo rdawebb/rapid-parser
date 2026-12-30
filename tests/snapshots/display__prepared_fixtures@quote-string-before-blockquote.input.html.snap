@@ -5,8 +5,8 @@ input_file: tests/fixtures/html/quote-string-before-blockquote.input.html
 ---
 <html><head></head><body>
 		<p>Hello</p>
-		<div dir="ltr">
-			On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:<br>
+		<div dir="ltr"><span data-quote="">
+			On Tue, Dec 31, 2019 at 12:08 AM Michael Johnson &lt;<a href="mailto:hello@example.org">hello@example.org</a>&gt; wrote:</span><br>
 		</div>
 		<blockquote data-quote="">
 			<div dir="ltr">
