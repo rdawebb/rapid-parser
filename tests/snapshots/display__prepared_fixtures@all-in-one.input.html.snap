@@ -1,6 +1,6 @@
 ---
 source: tests/display.rs
-expression: "prepare(&html, &Options::default()).html"
+expression: "prepare(&html, &opts).html"
 input_file: tests/fixtures/html/all-in-one.input.html
 ---
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml"><!-- This email tries to test all features of prepareMessage at once. --><head>
@@ -22,7 +22,7 @@ input_file: tests/fixtures/html/all-in-one.input.html
 				<img class="mailspring-open" alt="Sent from Mailspring" width="1" height="1" style="border:0; width:0; height:0;" src="https://link.getmailspring.com/open/E4F63049-905D-9C4A-C41F-10799974EAF6@getmailspring.com?recipient=bWVAbWFpbC5leGFtcGxlLmNvbQ%3D%3D">
 
 				<p>
-					Here is the body of the message, with a text link.com
+					Here is the body of the message, with a text <a href="https://link.com">link.com</a>
 
 					<img src="https://remote.content.com/">
 

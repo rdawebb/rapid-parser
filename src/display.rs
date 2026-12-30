@@ -3,6 +3,7 @@
 use std::sync::LazyLock;
 
 use dom_query::{Document, Matcher, NodeRef};
+use linkify::{LinkFinder, LinkKind};
 use regex::Regex;
 
 use crate::dom::{is_emptyish, is_textish, walk_backwards};
@@ -14,6 +15,12 @@ const QUOTE_SELECTORS: &[&str] = &[
     ".gmail_signature",
     "signature",
 ];
+
+/// TLDs recognised in bare domains; short list to avoid treating filenames as links
+const BARE_DOMAIN_TLDS: &[&str] = &["com", "net", "org", "edu", "gov", "co", "io", "uk", "eu"];
+
+/// Always end an address, though `linkify` only stops at straight quotes
+const CURLY_QUOTES: [char; 4] = ['“', '”', '‘', '’'];
 
 /// Start of a line such as "On Friday, Michael Johnson <hello@example.org> wrote:"
 static HEADER_START: LazyLock<Regex> = LazyLock::new(|| {
@@ -66,6 +73,9 @@ const MAX_HEADER_CHARS: usize = 200;
 
 #[derive(Debug, Default, Clone)]
 pub struct Options {
+    /// Turn web and email addresses in the text into links
+    pub autolink: bool,
+
     /// CSS to add at the end of `<head>`; inserted as is, so it must be trusted
     pub include_style: Option<String>,
 
@@ -101,6 +111,10 @@ pub fn prepare(html: &str, opts: &Options) -> Prepared {
         head.append_html(format!("<style>{css}</style>"));
     }
 
+    if opts.autolink {
+        autolink(&doc);
+    }
+
     let found_quote = mark_quotes(&doc);
     trim_end(&doc);
 
@@ -108,6 +122,67 @@ pub fn prepare(html: &str, opts: &Options) -> Prepared {
         html: doc.html().into(),
         found_quote,
     }
+}
+
+fn autolink(doc: &Document) {
+    let Some(body) = doc.body() else {
+        return;
+    };
+    let mut finder = LinkFinder::new();
+    finder.url_must_have_scheme(false);
+    let is_skipped = |n: &NodeRef| is_invisible(n) || n.has_name("a") || n.has_name("textarea");
+
+    for node in walk_backwards(body, is_skipped).filter(NodeRef::is_text) {
+        let text = node.text();
+        let mut links = Vec::new();
+        let mut part_start = 0;
+        for part in text.split_inclusive(CURLY_QUOTES) {
+            for link in finder.links(part.trim_end_matches(CURLY_QUOTES)) {
+                if let Some(href) = link_href(link.as_str(), link.kind()) {
+                    links.push((part_start + link.start(), link.as_str(), href));
+                }
+            }
+            part_start += part.len();
+        }
+        if links.is_empty() {
+            continue;
+        }
+
+        let mut end = 0;
+        for (start, address, href) in links {
+            if start > end {
+                node.insert_before(&doc.tree.new_text(&text[end..start]));
+            }
+            let link = doc.tree.new_element("a");
+            link.set_attr("href", &href);
+            link.append_child(&doc.tree.new_text(address));
+            node.insert_before(&link);
+            end = start + address.len();
+        }
+        if end < text.len() {
+            node.insert_before(&doc.tree.new_text(&text[end..]));
+        }
+        node.remove_from_parent();
+    }
+}
+
+fn link_href(text: &str, kind: &LinkKind) -> Option<String> {
+    let starts_with = |prefix: &str| {
+        text.get(..prefix.len())
+            .is_some_and(|start| start.eq_ignore_ascii_case(prefix))
+    };
+
+    if *kind == LinkKind::Email {
+        return Some(format!("mailto:{text}"));
+    }
+    // `linkify` accepts any scheme, including `javascript://`
+    if ["http://", "https://"].into_iter().any(starts_with) {
+        return Some(text.to_owned());
+    }
+    let (_, tld) = text.split(['/', ':', '?', '#']).next()?.rsplit_once('.')?;
+    let is_domain =
+        starts_with("www.") || BARE_DOMAIN_TLDS.iter().any(|t| t.eq_ignore_ascii_case(tld));
+    is_domain.then(|| format!("https://{text}"))
 }
 
 /// Adds `data-quote` to the outermost quotes that end the message, and to the

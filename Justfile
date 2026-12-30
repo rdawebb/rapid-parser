@@ -16,8 +16,8 @@ build:
 
 # Release build Rust code
 build-r:
-    cargo build --release
+    cargo build --release --all-features
 
 # Run all tests
 test:
-    cargo test
+    cargo test --all-features

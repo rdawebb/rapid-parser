@@ -11,7 +11,11 @@ fn prepared_fixtures() {
             return;
         }
         let html = std::fs::read_to_string(path).unwrap();
-        insta::assert_snapshot!(prepare(&html, &Options::default()).html);
+        let opts = Options {
+            autolink: true,
+            ..Options::default()
+        };
+        insta::assert_snapshot!(prepare(&html, &opts).html);
     });
 }
 
@@ -309,5 +313,85 @@ fn trims_around_quotes_but_not_inside_them() {
             "<div>Hello</div><div>{marked_quote}{}</div>",
             quoted(GMAIL_SIGNATURE)
         )
+    );
+}
+
+fn autolinked(body: &str) -> String {
+    let opts = Options {
+        autolink: true,
+        ..Options::default()
+    };
+    let html = prepare(body, &opts).html;
+    html[html.find("<body>").unwrap() + 6..html.find("</body>").unwrap()].to_owned()
+}
+
+#[test]
+fn autolinks_urls_and_emails() {
+    for (text, href) in [
+        ("hello@example.org", "mailto:hello@example.org"),
+        ("example.com", "https://example.com"),
+        (
+            "example.co.uk/a?b=http://c",
+            "https://example.co.uk/a?b=http://c",
+        ),
+        ("www.example.pt", "https://www.example.pt"),
+        ("http://example.pt", "http://example.pt"),
+        ("HTTPS://example.pt/a", "HTTPS://example.pt/a"),
+    ] {
+        assert_eq!(
+            autolinked(&format!("<p>é &lt;{text}&gt; and ({text}).</p>")),
+            format!(
+                r#"<p>é &lt;<a href="{href}">{text}</a>&gt; and (<a href="{href}">{text}</a>).</p>"#
+            )
+        );
+    }
+    assert_eq!(
+        autolinked("<p>example.com/?a=1&amp;b=2</p>"),
+        r#"<p><a href="https://example.com/?a=1&amp;b=2">example.com/?a=1&amp;b=2</a></p>"#
+    );
+}
+
+#[test]
+fn autolink_stops_at_curly_quotes() {
+    for (text, href) in [
+        ("https://example.org/a", "https://example.org/a"),
+        ("example.com", "https://example.com"),
+        ("hello@example.org", "mailto:hello@example.org"),
+    ] {
+        let link = format!(r#"<a href="{href}">{text}</a>"#);
+        assert_eq!(
+            autolinked(&format!("<p>“{text}.” ‘{text}’ and {text}’s</p>")),
+            format!("<p>“{link}.” ‘{link}’ and {link}’s</p>")
+        );
+    }
+}
+
+#[test]
+fn autolink_leaves_other_text_alone() {
+    for body in [
+        "<p>See report.pdf, README.md or v1.2.The end.</p>",
+        "<p>javascript://example.com/%0Aalert(1), ftp://example.com and file:///etc/passwd</p>",
+        r#"<p><a href="https://example.org"><b>example.com</b></a></p>"#,
+        "<p><textarea>example.com</textarea></p>",
+        "<p>Hello</p><style>p { content: 'example.com'; }</style><script>'example.com'</script>",
+        r#"<p><img alt="example.com" src="cid:a"></p>"#,
+    ] {
+        assert_eq!(autolinked(body), body);
+    }
+
+    let head = "<html><head><title>example.com</title></head><body>Hello</body></html>";
+    let opts = Options {
+        autolink: true,
+        ..Options::default()
+    };
+    assert_eq!(prepare(head, &opts).html, head);
+    assert_eq!(marked("<p>example.com</p>"), "<p>example.com</p>");
+}
+
+#[test]
+fn autolink_keeps_quote_headers_intact() {
+    assert_eq!(
+        autolinked("<p>Hello</p><p>On 1 May 2019, hello@example.org wrote:</p>"),
+        r#"<p>Hello</p><p><span data-quote="">On 1 May 2019, <a href="mailto:hello@example.org">hello@example.org</a> wrote:</span></p>"#
     );
 }

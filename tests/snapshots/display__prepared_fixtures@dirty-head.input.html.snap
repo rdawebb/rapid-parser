@@ -1,6 +1,6 @@
 ---
 source: tests/display.rs
-expression: "prepare(&html, &Options::default()).html"
+expression: "prepare(&html, &opts).html"
 input_file: tests/fixtures/html/dirty-head.input.html
 ---
 <!--[if mso]>
@@ -828,7 +828,7 @@ input_file: tests/fixtures/html/dirty-head.input.html
 													<span style="font-family:'PT Sans', sans-serif; color:#999999; text-decoration:none; font-size:13px; line-height:16px;">
 														Xxxá x xxxxxxx xxxx x-xxxx xxxxxx xxxxxxxxx-xx xxxx xxxxxxx xxxx
 														xxxxxxxxxx xxx x xxxxxxçx xx xxxxx
-														<span style="color:#0070b6; text-decoration:underline;">xxxxxxxxxxxxxxxxxx@xxxxx.xxx</span><br>
+														<span style="color:#0070b6; text-decoration:underline;"><a href="mailto:xxxxxxxxxxxxxxxxxx@xxxxx.xxx">xxxxxxxxxxxxxxxxxx@xxxxx.xxx</a></span><br>
 														Xx xxxxxxxx xxxxxx xxxx xxxxxxx xãx xxxxxxx xxxx xxxx
 														xxxxxxxxçãx.<br>
 														Xx xxxxxx xxxxxx xx xxxxxxx xxxx xxxxxxxxxx, xxxxxx xx

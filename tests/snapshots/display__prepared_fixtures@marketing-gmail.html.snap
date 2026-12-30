@@ -1,6 +1,6 @@
 ---
 source: tests/display.rs
-expression: "prepare(&html, &Options::default()).html"
+expression: "prepare(&html, &opts).html"
 input_file: tests/fixtures/html/marketing-gmail.html
 ---
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml"><head>
@@ -1436,7 +1436,7 @@ input_file: tests/fixtures/html/marketing-gmail.html
 																				<br>
 																				<br>
 																				<strong>Our mailing address is:</strong><br>
-																				team@example.com<br>
+																				<a href="mailto:team@example.com">team@example.com</a><br>
 																				<br>
 																				Want to change how you receive these emails?<br>
 																				You can
